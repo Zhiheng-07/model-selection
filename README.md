@@ -11,11 +11,80 @@
 
 ---
 
+## 如何使用
+
+按你的使用需求选择下面任意一种方式即可；日常使用前建议在本地执行 `git pull` 同步最新的候选库定价与规则。
+
+### 方式一：只查价格与对比模型（免安装，打开即用）
+
+1. 直接打开 [**GitHub Pages 在线看板**](https://zhiheng-07.github.io/model-selection/)（或在仓库根目录本地 1 秒构建：`python3 model-library/scripts/build_and_check.py --strict && open site/index.html`）。
+2. **三步完成对比**：
+   - **选场景调参数（左栏）**：选择最接近业务的预设（「分类 / 路由」「长文摘要」「复杂推理」「离线批处理」），或微调输入/输出 Token、缓存命中率、深度思考与 Batch 参数；
+   - **筛梯队与门槛（筛选条）**：按定位梯队、关键词/厂商/渠道过滤，按需勾选 `需图片` / `需视频` / `严格 JSON` / `不用于训练` / `仅看支持 ZDR`（**ZDR 默认不勾选**）；
+   - **定参照与查详情（主表 + 抽屉）**：点击任意行 **`设为参照`** 标出 `100% / ≤150% / >150%` 价格线，点击金额展开逐项算费公式，点击 **`详情`** 查看网信办备案、隐私/SLA 归属与官方出处并一键复制配置行。
+
+### 方式二：安装 Skill，让 AI 带你跑完六步模型选型
+
+适用 **Claude Code、Codex、Antigravity、Zcode、Orca** 等编程 Agent。
+
+#### 1. 安装（`0.2.1`）
+
+```bash
+git clone https://github.com/Zhiheng-07/model-selection.git ~/model-selection
+# 如放到其他目录，请配置环境变量：export MODEL_SELECTION_HOME=<仓库根目录>
+
+ln -s ~/model-selection/skill/model-selection ~/.claude/skills/model-selection   # Claude Code
+ln -s ~/model-selection/skill/model-selection ~/.agents/skills/model-selection   # Codex / Antigravity
+ln -s ~/model-selection/skill/model-selection ~/.zcode/skills/model-selection    # Zcode
+```
+
+- **Orca**：自动跟随其启动的 Claude Code 或 Codex。
+- **不会自动加载 skill 的工具**：在项目 `AGENTS.md` 中加入：`做模型选型时，先读 ~/model-selection/skill/model-selection/SKILL.md 并照它执行。` 详见 `skill/model-selection/references/多工具适配.md`。
+
+#### 2. 触发与使用
+
+1. 进入你的业务项目目录，直接对 AI 说「**做模型选型**」（或触发 `/model-selection`）。
+2. AI 会自动读取 `model-library/catalog.json`，并在项目下建 `模型选型/` 工作区，按六步流程推进：
+   `S1 读 PRD 拆调用点 → S2 需求卡 → S3 资料初筛（免费）→ S4 接口排雷 → S5 单点评测 → S6 报告与拍板`
+3. **人只需参与 4 处拍板**：S2 确认需求卡与参照价格线、S5 核对题库与抽检、S6 看双格式报告（飞书 md + 可汇报 HTML）定主用/备用模型、以及仅改需求时的 PRD 变更交接；其余算费、排雷与统计均由脚本自动执行。
+4. **API Key 使用方式**：S1–S3 全程不发请求、不需要 API Key；进入 S4/S5 时，仅在终端为初筛入围的 3–4 家候选平台临时设置环境变量（如 `export DASHSCOPE_API_KEY=<你的API_KEY>`），**切勿把 Key 写入仓库或任何配置文件**。
+5. 完整流程与常见避坑见 [`skill/model-selection/使用说明.md`](skill/model-selection/使用说明.md)。
+
+### 方式三：单独调用 CLI 脚本（算费 / 导出配置 / 排雷运行）
+
+纯 Python 3.8+ 标准库，零外部依赖，适合自动化流水线或手动验证：
+
+```bash
+# 1）S3 按业务场景算费比价（输出与网页看板完全同源）
+python3 model-library/scripts/estimate_cost.py \
+  --input-tokens 10000 --output-tokens 800 --cache-hit-rate 0.45 \
+  --ref-id deepseek-v4-pro@deepseek-official
+
+# 2）S4 导出评测配置行 configs.jsonl
+python3 model-library/scripts/export_config.py \
+  --id qwen3.7-plus@bailian-beijing --config-id C02-v1 --role candidate \
+  --thinking off --input-tokens 10000 --output-tokens 800 --out /tmp/configs.jsonl
+
+# 3）排雷运行器：先加 --dry-run 离线演练格式；去掉 --dry-run 并 export 对应环境变量即发真实请求
+python3 skill/model-selection/scripts/run_eval.py \
+  --configs /tmp/configs.jsonl --config C02-v1 \
+  --samples skill/model-selection/assets/排雷题库/01-结构化输出.题目.jsonl \
+  --out /tmp/runs.jsonl --limit 2 --dry-run
+
+# 4）自动判分与判定树汇总
+python3 skill/model-selection/scripts/grade_smoke.py \
+  --samples skill/model-selection/assets/排雷题库/01-结构化输出.题目.jsonl \
+  --answers skill/model-selection/assets/排雷题库/01-结构化输出.答案.jsonl \
+  --runs /tmp/runs.jsonl --out /tmp/scores.jsonl
+```
+
+---
+
 ## 目录结构
 
 ```text
 model-selection/
-├── README.md                     本文件：概览、安装与协作规范
+├── README.md                     本文件：概览、使用方法与协作规范
 ├── .gitignore                    忽略 site/index.html、__pycache__、.env 等构建产物
 ├── skill/model-selection/        skill 0.2.1 本体（链接到各 AI 工具）
 │   ├── SKILL.md                  主控规程：六步流程、停点与硬约束
@@ -41,35 +110,6 @@ model-selection/
     ├── ci-deploy.yml             Schema 严格校验 + Py≡JS 算费同测 + gitleaks + Pages 部署
     └── weekly-patrol.yml         双池官网自动巡检（Core 周更 / Extended 双周）
 ```
-
----
-
-## 本地查看交互看板
-
-`site/index.html` 不直接提交入库，本地构建只需 1 秒（纯 Python 3.8+ 标准库，零外部依赖）：
-
-```bash
-python3 model-library/scripts/build_and_check.py --strict
-open site/index.html   # Linux 使用 xdg-open site/index.html
-```
-
----
-
-## 安装 Skill（0.2.1）
-
-```bash
-git clone https://github.com/Zhiheng-07/model-selection.git ~/model-selection
-# 如放到其他目录，请配置环境变量：export MODEL_SELECTION_HOME=<仓库根目录>
-
-ln -s ~/model-selection/skill/model-selection ~/.claude/skills/model-selection   # Claude Code
-ln -s ~/model-selection/skill/model-selection ~/.agents/skills/model-selection   # Codex / Antigravity
-ln -s ~/model-selection/skill/model-selection ~/.zcode/skills/model-selection    # Zcode
-```
-
-- **Orca**：自动跟随其启动的 Claude Code 或 Codex。
-- **不会自动加载 skill 的工具**：在项目 `AGENTS.md` 中加入：`做模型选型时，先读 ~/model-selection/skill/model-selection/SKILL.md 并照它执行。` 详见 `skill/model-selection/references/多工具适配.md`。
-
-日常使用前运行 `git pull` 获取最新候选库事实与价格更新。
 
 ---
 
