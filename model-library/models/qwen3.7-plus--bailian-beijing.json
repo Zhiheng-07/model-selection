@@ -1,0 +1,224 @@
+{
+  "schema_version": "2.0",
+  "id": "qwen3.7-plus@bailian-beijing",
+  "model": "qwen3.7-plus",
+  "family": "qwen",
+  "vendor": "阿里云（通义千问）",
+  "channel_id": "bailian-beijing",
+  "hosting_mode": "cloud_hosted",
+  "inference_provider": "阿里云百炼",
+  "version_snapshot": "qwen3.7-plus-2026-05-26",
+  "filing_ref": "tongyi-qianwen",
+  "release_status": {
+    "status": "unverified",
+    "deprecation_date": null,
+    "successor": null,
+    "notes": "模型页称 qwen3.7-plus 功能等同于快照模型 qwen3.7-plus-2026-05-26；快照版限流仅 600 RPM / 1,000,000 TPM 且不支持批量推理。"
+  },
+  "tier": {
+    "value": "均衡主力",
+    "judged_at": "2026-12-03",
+    "basis": "百炼模型列表文本生成推荐三档：qwen4-max 复杂推理与编程、qwen3.7-plus 性能/速度/成本均衡、qwen3.8-flash 快速且低成本（2026-12-03 查阅）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": 991808,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": 262144,
+    "max_tokens_includes_reasoning": false,
+    "notes": "最大输入 991808（思考模式 983616）；max_tokens 不含思维链，max_completion_tokens 含思维链。"
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": {
+          "enable_thinking": false
+        },
+        "temperature_default": 0.7,
+        "temperature_supported": true,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": {
+          "enable_thinking": true
+        },
+        "temperature_default": 0.6,
+        "temperature_supported": true,
+        "budget_param": "thinking_budget"
+      }
+    },
+    "notes": "默认开启思考，可通过 extra_body.enable_thinking 切换；可用 thinking_budget 限制思考长度。"
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "supported",
+      "mode": "json_schema",
+      "notes": "response_format 设为 json_schema 且 strict: true；北京支持，美国部署范围不支持。"
+    },
+    "tool_calling": {
+      "status": "supported",
+      "notes": "支持 Function Calling"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": true,
+      "min_tokens": 1024,
+      "notes": "显式缓存（cache_control，默认 5 分钟命中重置）与隐式缓存（自动开启、不可关闭）均支持，二者互斥。"
+    },
+    "batch": {
+      "status": "supported",
+      "max_context_tokens": 262144,
+      "notes": "主模型支持北京地域 Batch File API 与 Batch Chat API（上下文上限 256K）；快照版 qwen3.7-plus-2026-05-26 不支持。"
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准上下文 [0, 256K) 在线",
+        "when": {
+          "input_tokens": [
+            0,
+            262144
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 2.0,
+        "output": 8.0,
+        "reasoning": 8.0,
+        "cache_hit_implicit": 0.4,
+        "cache_hit_explicit": 0.2,
+        "cache_write_explicit": 2.5,
+        "cache_storage_per_hour": null
+      },
+      {
+        "label": "长上下文 [256K, 1M] 在线",
+        "when": {
+          "input_tokens": [
+            262144,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 6.0,
+        "output": 24.0,
+        "reasoning": 24.0,
+        "cache_hit_implicit": 1.2,
+        "cache_hit_explicit": 0.6,
+        "cache_write_explicit": 7.5,
+        "cache_storage_per_hour": null
+      },
+      {
+        "label": "Batch File API [0, 256K)",
+        "when": {
+          "input_tokens": [
+            0,
+            262144
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "batch"
+        },
+        "input": 1.0,
+        "output": 4.0,
+        "reasoning": 4.0,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "华北 2（北京）原价，不含限时优惠；思考内容按输出单价计费；Batch Chat 另有 2/8（≤256K）与 6/24（256K-1M）。"
+  },
+  "quota_default": {
+    "rpm": 30000,
+    "tpm": 5000000,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": 53,
+    "ttft_ms": null,
+    "thinking_latency_multiplier": 3.0,
+    "source_note": "官方 FAQ：实测约 52–54 Tokens/s；默认思考占总输出 60% 以上，启用思考后总耗时约为非思考模式的 3 倍。"
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "init",
+      "summary": "初始核查入库（迁移自 YAML v1）"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,version_snapshot,inference_provider,specs,interfaces,pricing,quota_default",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "reasoning,pricing.reasoning,reference_latency",
+      "url": "https://help.aliyun.com/zh/model-studio/deep-thinking",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.strict_json",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen-structured-output",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.prompt_cache,pricing.cache_write_explicit",
+      "url": "https://help.aliyun.com/zh/model-studio/context-cache",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.batch",
+      "url": "https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "tier",
+      "url": "https://help.aliyun.com/zh/model-studio/models",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "unverified": [
+    "data_terms.zero_data_retention",
+    "release_status.status",
+    "reference_latency.ttft_ms"
+  ],
+  "checked_by": "子代理核查（待人工复核）",
+  "checked_at": "2026-12-03",
+  "notes": "注意 qwen3.7-plus 属 3.7 代，而同列表的 flash 已是 3.8 代；百炼列表未见 qwen3.8-plus。"
+}

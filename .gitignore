@@ -1,0 +1,8 @@
+site/index.html
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+.env.*
+.DS_Store
+patrol-snapshots/

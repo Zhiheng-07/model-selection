@@ -1,0 +1,157 @@
+{
+  "schema_version": "2.0",
+  "id": "kimi-k3.1-pro@moonshot-official",
+  "model": "kimi-k3.1-pro",
+  "family": "kimi",
+  "vendor": "月之暗面（Kimi）",
+  "channel_id": "moonshot-official",
+  "hosting_mode": "first_party",
+  "inference_provider": "月之暗面",
+  "version_snapshot": null,
+  "filing_ref": "moonshot-kimi",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-08",
+    "basis": "月之暗面 3T 级旗舰推理模型（长程编程/Agent/1M 上下文，13/68 元）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": true,
+    "notes": "官方说明内部思考 Token 计入总输出用量（reasoning_content）。"
+  },
+  "reasoning": {
+    "mode": "reasoning_only",
+    "default_level": "max",
+    "levels": {
+      "low": {
+        "extra_body": {
+          "reasoning_effort": "low"
+        },
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "reasoning_effort": "high"
+        },
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": "reasoning_effort"
+      },
+      "max": {
+        "extra_body": {
+          "reasoning_effort": "max"
+        },
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": "reasoning_effort"
+      }
+    },
+    "notes": "原生始终启用思考（reasoning_content），可通过 reasoning_effort 调节档位：low / high / max（默认 max）。"
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准在线（1M 上下文不分段）[0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "on",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 13.0,
+        "output": 68.0,
+        "reasoning": 68.0,
+        "cache_hit_implicit": 1.3,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2a 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,reasoning,pricing",
+      "url": "https://platform.moonshot.cn/docs",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "specs.max_output_tokens",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "data_terms.training_use",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2a，待人工复核）",
+  "checked_at": "2026-12-08"
+}

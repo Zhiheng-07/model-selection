@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "tencent-tokenhub",
+  "channel_name": "腾讯云混元（TokenHub）",
+  "operator": "腾讯云",
+  "region": "中国大陆（华南/广州等，以控制台为准）",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": "https://api.hunyuan.cloud.tencent.com/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "HUNYUAN_API_KEY",
+  "region_restrictions": "须使用 TokenHub 专属 API Key（sk- 开头），不与腾讯云主账号 CAM 密钥通用",
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "须开通腾讯云实名账号并在 TokenHub 控制台创建 API Key",
+    "free_quota_note": "新模型上线常附限时折扣或新人体验包",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "no",
+    "training_use_detail": "腾讯云 TokenHub 企业级服务原则承诺不将客户 API 调用输入输出用于底座模型训练",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "提供腾讯云 TokenHub 企业级可用性保障与控制台额度扩容，公开页未列单行量化 SLA 数字"
+  },
+  "watch_urls": [
+    {
+      "name": "腾讯云 TokenHub 混元产品页",
+      "url": "https://cloud.tencent.com/product/hunyuan",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)hy4.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,region_restrictions,default_data_terms",
+      "url": "https://cloud.tencent.com/product/hunyuan",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08"
+}

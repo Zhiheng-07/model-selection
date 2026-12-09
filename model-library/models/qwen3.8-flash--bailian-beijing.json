@@ -1,0 +1,194 @@
+{
+  "schema_version": "2.0",
+  "id": "qwen3.8-flash@bailian-beijing",
+  "model": "qwen3.8-flash",
+  "family": "qwen",
+  "vendor": "阿里云（通义千问）",
+  "channel_id": "bailian-beijing",
+  "hosting_mode": "cloud_hosted",
+  "inference_provider": "阿里云百炼",
+  "version_snapshot": null,
+  "filing_ref": "tongyi-qianwen",
+  "release_status": {
+    "status": "unverified",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "低价高速",
+    "judged_at": "2026-12-03",
+    "basis": "百炼模型列表文本生成推荐三档：qwen4-max 复杂推理与编程、qwen3.7-plus 性能/速度/成本均衡、qwen3.8-flash 快速且低成本（2026-12-03 查阅）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": 991808,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": 262144,
+    "max_tokens_includes_reasoning": false,
+    "notes": "最大输入 991808（思考模式 983616）；max_tokens 不含思维链，max_completion_tokens 含思维链。"
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": {
+          "enable_thinking": false
+        },
+        "temperature_default": 0.7,
+        "temperature_supported": true,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": {
+          "enable_thinking": true
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "thinking_budget",
+        "notes": "思考模式默认温度：文本输入 1.0、视觉理解 0.6（低于 0.6 会被改为 0.6）。"
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "supported",
+      "mode": "json_schema",
+      "notes": "response_format 设为 json_schema 且 strict: true；Qwen3.8-Flash 系列在 JSON Schema 支持列表中。"
+    },
+    "tool_calling": {
+      "status": "supported",
+      "notes": "支持 Function Calling"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": true,
+      "min_tokens": 1024,
+      "notes": "显式缓存与隐式缓存均支持，二者互斥；最少 1024 token。"
+    },
+    "batch": {
+      "status": "supported",
+      "max_context_tokens": 262144,
+      "notes": "北京地域 OpenAI 兼容 Batch File API，费用为实时调用的 50%；单次上下文最大 256K。"
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准全上下文 [0, 1M] 在线",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 0.8,
+        "output": 2.7,
+        "reasoning": 2.7,
+        "cache_hit_implicit": 0.1,
+        "cache_hit_explicit": 0.1,
+        "cache_write_explicit": 1.25,
+        "cache_storage_per_hour": null
+      },
+      {
+        "label": "Batch File API [0, 256K)（按实时 50% 折算）",
+        "when": {
+          "input_tokens": [
+            0,
+            262144
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "batch"
+        },
+        "input": 0.4,
+        "output": 1.35,
+        "reasoning": 1.35,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "华北 2（北京）原价；显式与隐式缓存命中价在模型页同为 0.1（建议复核）；Batch File API 费用依文档按实时 50% 折算。"
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": "北京动态软限流，按百炼上月消费分档：≤10万 TPM 500万；10万~100万 TPM 1000万；>100万 TPM 2000万（RPM 限额较高通常不触发）"
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "init",
+      "summary": "初始核查入库（迁移自 YAML v1）"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,interfaces,pricing",
+      "url": "https://help.aliyun.com/zh/model-studio/qwen3-8-flash",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "quota_default",
+      "url": "https://help.aliyun.com/zh/model-studio/rate-limit",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "reasoning,pricing.reasoning",
+      "url": "https://help.aliyun.com/zh/model-studio/deep-thinking",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.batch",
+      "url": "https://help.aliyun.com/zh/model-studio/batch-interfaces-compatible-with-openai",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "tier",
+      "url": "https://help.aliyun.com/zh/model-studio/models",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "data_terms.zero_data_retention",
+    "release_status.status",
+    "reference_latency"
+  ],
+  "checked_by": "子代理核查（待人工复核）",
+  "checked_at": "2026-12-03",
+  "notes": "另在新加坡、法兰克福、东京、弗吉尼亚、香港部署（价格与能力不同），本条目只取北京。兼容 OpenAI 与 Anthropic 接口。"
+}

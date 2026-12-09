@@ -1,0 +1,140 @@
+{
+  "schema_version": "2.0",
+  "id": "LongCat-2.5@meituan-longcat",
+  "model": "LongCat-2.5",
+  "family": "longcat",
+  "vendor": "美团（LongCat）",
+  "channel_id": "meituan-longcat",
+  "hosting_mode": "first_party",
+  "inference_provider": "美团",
+  "version_snapshot": null,
+  "filing_ref": "meituan-longcat",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "均衡主力",
+    "judged_at": "2026-12-08",
+    "basis": "美团现役主力长上下文对话与代码模型（1M 上下文 · 256K 输出，2/8 元）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": 262144,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准在线（含高缓存折扣）[0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 2.0,
+        "output": 8.0,
+        "reasoning": 8.0,
+        "cache_hit_implicit": 0.04,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2b 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,pricing",
+      "url": "https://longcat.chat/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "data_terms.training_use",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2b，待人工复核）",
+  "checked_at": "2026-12-08"
+}

@@ -1,0 +1,154 @@
+{
+  "schema_version": "2.0",
+  "id": "step-3.5-flash@stepfun-official",
+  "model": "step-3.5-flash",
+  "family": "step",
+  "vendor": "阶跃星辰（StepFun）",
+  "channel_id": "stepfun-official",
+  "hosting_mode": "first_party",
+  "inference_provider": "阶跃星辰",
+  "version_snapshot": null,
+  "filing_ref": "stepfun-step",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "低价高速",
+    "judged_at": "2026-12-08",
+    "basis": "阶跃星辰极速高性价比文本推理模型（256K 上下文，0.7/2.1 元）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 262144,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "medium",
+    "levels": {
+      "low": {
+        "extra_body": {
+          "reasoning_effort": "low"
+        },
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": "reasoning_effort"
+      },
+      "medium": {
+        "extra_body": {
+          "reasoning_effort": "medium"
+        },
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "reasoning_effort": "high"
+        },
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": "reasoning_effort"
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": null,
+      "explicit": null,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准按量在线 [0, 256K]",
+        "when": {
+          "input_tokens": [
+            0,
+            262145
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 0.7,
+        "output": 2.1,
+        "reasoning": 2.1,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2a 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,reasoning,pricing",
+      "url": "https://platform.stepfun.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "specs.max_output_tokens",
+    "interfaces.strict_json",
+    "interfaces.prompt_cache",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "sla.availability",
+    "data_terms.zero_data_retention"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2a，待人工复核）",
+  "checked_at": "2026-12-08"
+}

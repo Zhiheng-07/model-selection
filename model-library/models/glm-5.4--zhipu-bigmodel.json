@@ -1,0 +1,169 @@
+{
+  "schema_version": "2.0",
+  "id": "glm-5.4@zhipu-bigmodel",
+  "model": "glm-5.4",
+  "family": "glm",
+  "vendor": "智谱 AI（GLM）",
+  "channel_id": "zhipu-bigmodel",
+  "hosting_mode": "first_party",
+  "inference_provider": "智谱 AI",
+  "version_snapshot": null,
+  "filing_ref": "zhipu-chatglm",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-08",
+    "basis": "智谱最新旗舰 Loop Transformer 原生多模态模型（替代 GLM-5.3）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video",
+      "file"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1048576,
+    "max_input_tokens": null,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": 131072,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "reasoning_only",
+    "default_level": "max",
+    "levels": {
+      "low": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled",
+            "clear_thinking": false
+          },
+          "reasoning_effort": "low"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled",
+            "clear_thinking": false
+          },
+          "reasoning_effort": "high"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "max": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled",
+            "clear_thinking": false
+          },
+          "reasoning_effort": "max"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      }
+    },
+    "notes": "仅思考模式，强制开启思考（传 thinking.type='disabled' 报错）；reasoning_effort 支持 low / high / max（默认 max）。"
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": "json_object"
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准在线（强制思考）[0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1048577
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "on",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 8.0,
+        "output": 28.0,
+        "reasoning": 28.0,
+        "cache_hit_implicit": 2.0,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "支持上下文缓存命中 2 元/百万；文档标明缓存存储限时免费。"
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2a 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,reasoning,pricing",
+      "url": "https://docs.bigmodel.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "sla.availability",
+    "data_terms.zero_data_retention"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2a，待人工复核）",
+  "checked_at": "2026-12-08"
+}

@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0",
+  "id": "sensenova-6.8-flash-lite@sensetime-sensenova",
+  "model": "sensenova-6.8-flash-lite",
+  "family": "sensenova",
+  "vendor": "商汤（日日新）",
+  "channel_id": "sensetime-sensenova",
+  "hosting_mode": "first_party",
+  "inference_provider": "商汤科技",
+  "version_snapshot": null,
+  "filing_ref": "sensetime-sensenova",
+  "release_status": {
+    "status": "preview",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "低价高速",
+    "judged_at": "2026-12-08",
+    "basis": "商汤轻量多模态模型（256K 上下文），目前 Token Plan 免费公测中，商用按量单价待查"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 262144,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": null,
+      "explicit": null,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "unverified",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "promo_or_plan_notes": "当前处于 Token Plan 免费公测积分池阶段，正式按量单价待官网公布（系统标「估算不完整」）",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "免费公测/正式定价待查 [0, 256K]",
+        "when": {
+          "input_tokens": [
+            0,
+            262145
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": null,
+        "output": null,
+        "reasoning": null,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2b 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs",
+      "url": "https://console.sensecore.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "pricing.input",
+    "pricing.output",
+    "specs.max_output_tokens",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "data_terms.training_use",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2b，待人工复核）",
+  "checked_at": "2026-12-08"
+}

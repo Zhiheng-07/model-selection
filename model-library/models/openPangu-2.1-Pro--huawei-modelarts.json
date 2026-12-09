@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0",
+  "id": "openPangu-2.1-Pro@huawei-modelarts",
+  "model": "openPangu-2.1-Pro",
+  "family": "pangu",
+  "vendor": "华为云（盘古）",
+  "channel_id": "huawei-modelarts",
+  "hosting_mode": "cloud_hosted",
+  "inference_provider": "华为云 ModelArts Studio",
+  "version_snapshot": null,
+  "filing_ref": "huawei-pangu",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "均衡主力",
+    "judged_at": "2026-12-08",
+    "basis": "华为云盘古 2.1 MoE 主力（512K 上下文 · 重点优化 Agent 与工具调用，0.8/3.2 元）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 524288,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "按量在线（西南-贵阳一）[0, 512K]",
+        "when": {
+          "input_tokens": [
+            0,
+            524289
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 0.8,
+        "output": 3.2,
+        "reasoning": 3.2,
+        "cache_hit_implicit": 0.016,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2b 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,pricing",
+      "url": "https://www.huaweicloud.com/product/modelarts.html",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "specs.max_output_tokens",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "sla.availability",
+    "data_terms.zero_data_retention"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2b，待人工复核）",
+  "checked_at": "2026-12-08"
+}

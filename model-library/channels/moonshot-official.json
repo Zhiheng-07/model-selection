@@ -1,0 +1,53 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "moonshot-official",
+  "channel_name": "月之暗面 Kimi 开放平台",
+  "operator": "北京月之暗面科技",
+  "region": "中国大陆（官方未单列机房地域）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://api.moonshot.cn/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "MOONSHOT_API_KEY",
+  "region_restrictions": "中国大陆站（api.moonshot.cn）与国际站（api.moonshot.ai）账号与 Key 相互独立，不可混用",
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持手机号注册及实名认证",
+    "free_quota_note": null,
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "公开标准 API 协议未见不用于训练的书面兜底承诺（企业级隔离需另签定制协议）",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开标准 API 协议未见量化 SLA 可用率承诺"
+  },
+  "watch_urls": [
+    {
+      "name": "Kimi 开放平台文档与定价",
+      "url": "https://platform.moonshot.cn/docs",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)kimi-k3.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,region_restrictions",
+      "url": "https://platform.moonshot.cn/docs",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "field": "default_data_terms,default_sla",
+      "url": "https://platform.moonshot.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08"
+}

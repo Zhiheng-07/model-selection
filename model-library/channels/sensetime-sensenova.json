@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "sensetime-sensenova",
+  "channel_name": "商汤日日新（SenseNova）",
+  "operator": "商汤科技",
+  "region": "中国大陆",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": "https://token.sensenova.cn/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "SENSENOVA_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持商汤大装置平台实名认证",
+    "free_quota_note": "当前开放 Token Plan 免费公测积分池，实名认证可领用",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "公开协议声明加密隔离调用数据，但未见明确不用于模型训练书面条款；禁止直接传入高度机密商业秘密",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "当前公测/Token Plan 阶段未见公开量化 SLA 可用率承诺"
+  },
+  "watch_urls": [
+    {
+      "name": "商汤日日新大装置控制台",
+      "url": "https://console.sensecore.cn/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)sensenova.*?(?:\\d+\\.\\d+|元|公测)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,onboarding,default_data_terms",
+      "url": "https://console.sensecore.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08",
+  "notes": "企业级大装置另提供兼容端点 https://api.sensenova.cn/compatible-mode/v2。"
+}

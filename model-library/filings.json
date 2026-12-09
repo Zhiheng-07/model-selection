@@ -1,0 +1,246 @@
+{
+  "schema_version": "2.0",
+  "filings": {
+    "tongyi-qianwen": {
+      "status": "已备案",
+      "model_filing_name": "通义千问大模型",
+      "filing_entity": "阿里巴巴达摩院（杭州）科技有限公司",
+      "model_filing_no": "ZheJiang-TongYiQianWen-20230901",
+      "model_filing_date": "2023-09-12",
+      "algorithm_filing_name": "达摩院交互式多能型合成算法",
+      "algorithm_filing_no": "网信算备330110507206401230035号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "备案按服务/算法登记，未见针对单个型号版本的单独条目。"
+    },
+    "doubao-yunque": {
+      "status": "已备案",
+      "model_filing_name": "云雀大模型",
+      "filing_entity": "北京抖音信息服务有限公司",
+      "model_filing_no": "Beijing-YunQue-20230821",
+      "model_filing_date": "2023-08-31",
+      "algorithm_filing_name": "豆包企业版大模型算法（原：云雀大模型算法-企业版）",
+      "algorithm_filing_no": "网信算备110108823483901230065号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+        "https://docs.volcengine.com/docs/zh/ark/volcengine-ark-model-filing-disclosure.md"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "公示页未直接写明 doubao-seed-2-1-pro 对应哪一条备案，需人工确认。"
+    },
+    "deepseek-chat": {
+      "status": "已备案",
+      "model_filing_name": "求索对话DeepSeek Chat",
+      "filing_entity": "北京深度求索人工智能基础技术研究有限公司",
+      "model_filing_no": "Beijing-DeepseekChat-202404280016",
+      "model_filing_date": "2024-05-13",
+      "algorithm_filing_name": "DeepSeek 大语言模型算法",
+      "algorithm_filing_no": "网信算备110108970550101240011号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity",
+        "https://docs.volcengine.com/docs/zh/ark/volcengine-ark-model-filing-disclosure.md"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "备案按服务登记，未见针对 deepseek-v4-pro / deepseek-flash 的单独条目；开放平台运营主体为杭州深度求索，备案单位为北京深度求索，二者关系需人工确认。"
+    },
+    "zhipu-chatglm": {
+      "status": "已备案",
+      "model_filing_name": "智谱清言（ChatGLM）",
+      "filing_entity": "北京智谱华章科技有限公司",
+      "model_filing_no": "Beijing-ChatGLM-20230821",
+      "model_filing_date": "2023-08-31",
+      "algorithm_filing_name": "智谱交互式内容生成算法",
+      "algorithm_filing_no": "网信算备110108105858001230027号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity"
+      ],
+      "checked_at": "2026-12-03",
+      "notes": "百炼声明：第三方模型的备案信息由提供方负责，百炼不作额外承诺；未见针对 GLM-5.3 的单独条目。"
+    },
+    "moonshot-kimi": {
+      "status": "已备案",
+      "model_filing_name": "Moonshot（Kimi 大模型）",
+      "filing_entity": "北京月之暗面科技有限公司",
+      "model_filing_no": "Beijing-MoonShot-20231016",
+      "model_filing_date": null,
+      "algorithm_filing_name": "月之暗面Moonshot语言模型算法-2",
+      "algorithm_filing_no": "网信算备110108896786101240023号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "备案按基础服务/算法登记，未见针对 kimi-k3 / kimi-k3.1-pro 单个子版本的单独条目。"
+    },
+    "minimax-abab": {
+      "status": "已备案",
+      "model_filing_name": "MiniMax 大模型",
+      "filing_entity": "上海稀宇科技有限公司",
+      "model_filing_no": "Shanghai-MiniMax-202505230046",
+      "model_filing_date": null,
+      "algorithm_filing_name": "应事文本信息合成算法-2",
+      "algorithm_filing_no": "网信算备310104297296101230065号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "备案按基础服务/算法登记，未见针对 MiniMax-M4 / M3 / M3.1-Flash 单个子版本的单独条目。"
+    },
+    "xiaomi-mimo": {
+      "status": "已备案",
+      "model_filing_name": "小米 MiMo 大模型",
+      "filing_entity": "北京小米移动软件有限公司",
+      "model_filing_no": "Beijing-XiaomiMiMo-202601050182",
+      "model_filing_date": null,
+      "algorithm_filing_name": "小米大语言模型算法",
+      "algorithm_filing_no": "网信算备110108916280901240011号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "备案按基础服务/算法登记，未见针对 mimo-v2.6 系列单个子版本的单独条目。"
+    },
+    "stepfun-step": {
+      "status": "已备案",
+      "model_filing_name": "阶跃大模型（Step 系列）",
+      "filing_entity": "上海阶跃星辰智能科技股份有限公司",
+      "model_filing_no": "Shanghai-JieYue-20231106",
+      "model_filing_date": null,
+      "algorithm_filing_name": "Step文生文生成算法",
+      "algorithm_filing_no": "网信算备310104654638201240029号",
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://help.aliyun.com/zh/model-studio/model-filing-information-publicity"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "备案按基础服务/算法登记，未见针对 step-5 / step-3.7-flash 单个子版本的单独条目。"
+    },
+    "meituan-longcat": {
+      "status": "已备案",
+      "model_filing_name": "美团大模型（LongCat / 原通慧）",
+      "filing_entity": "北京三快科技有限公司",
+      "model_filing_no": "Beijing-TongHui-20231016",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://longcat.chat/"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "按美团服务级大模型备案登记；算法备案号待补充核实。"
+    },
+    "ant-bailing": {
+      "status": "已备案",
+      "model_filing_name": "蚂蚁百灵大模型（AntGLM）",
+      "filing_entity": "蚂蚁科技集团股份有限公司",
+      "model_filing_no": "ZheJiang-AntGLM-20231019",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://www.antgroup.com/"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "按服务级大模型备案登记，未见针对 Ling-2.5 / Ring-2.5 单个型号的独立备案条目；算法备案号待补充核实。"
+    },
+    "tencent-hunyuan": {
+      "status": "已备案",
+      "model_filing_name": "腾讯混元大模型",
+      "filing_entity": "深圳市腾讯计算机系统有限公司",
+      "model_filing_no": "Guangdong-TencentHunyuan-20230901",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://cloud.tencent.com/product/hunyuan"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "首批通过备案的广东地区大模型；算法备案号待补充核实。"
+    },
+    "baidu-ernie": {
+      "status": "已备案",
+      "model_filing_name": "文心一言大模型",
+      "filing_entity": "北京百度网讯科技有限公司",
+      "model_filing_no": "Beijing-WenXinYiYan-20230821",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://cloud.baidu.com/product/wenxinworkshop"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "首批通过备案大模型；算法备案号待补充核实。"
+    },
+    "iflytek-spark": {
+      "status": "已备案",
+      "model_filing_name": "星火认知大模型",
+      "filing_entity": "科大讯飞股份有限公司",
+      "model_filing_no": "Anhui-XingHuoRenZhiDaMoXing-20230823",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://www.xfyun.cn/"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "首批通过备案的安徽地区大模型；算法备案号待补充核实。"
+    },
+    "sensetime-sensenova": {
+      "status": "已备案",
+      "model_filing_name": "商汤日日新（SenseNova）",
+      "filing_entity": "上海商汤智能科技有限公司",
+      "model_filing_no": "Shanghai-RiRiXin-20230821",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://console.sensecore.cn/"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "首批通过备案的上海地区大模型；算法备案号待补充核实。"
+    },
+    "huawei-pangu": {
+      "status": "已备案",
+      "model_filing_name": "华为云盘古 NLP 大模型",
+      "filing_entity": "华为云计算技术有限公司",
+      "model_filing_no": "Guizhou-HuaWeiYunNLPDaMoXing-20230908",
+      "model_filing_date": null,
+      "algorithm_filing_name": null,
+      "algorithm_filing_no": null,
+      "version_granularity": "service_level",
+      "sources": [
+        "https://www.cac.gov.cn/",
+        "https://www.huaweicloud.com/product/modelarts.html"
+      ],
+      "checked_at": "2026-12-08",
+      "notes": "华为云盘古 NLP 大模型服务备案（贵州）；算法备案号待补充核实。"
+    }
+  }
+}

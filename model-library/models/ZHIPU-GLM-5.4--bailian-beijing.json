@@ -1,0 +1,183 @@
+{
+  "schema_version": "2.0",
+  "id": "ZHIPU/GLM-5.4@bailian-beijing",
+  "model": "ZHIPU/GLM-5.4",
+  "family": "glm",
+  "vendor": "智谱 AI（GLM）",
+  "channel_id": "bailian-beijing",
+  "hosting_mode": "third_party_direct",
+  "inference_provider": "智谱 AI",
+  "version_snapshot": null,
+  "filing_ref": "zhipu-chatglm",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-08",
+    "basis": "智谱 GLM-5.4 在阿里云百炼上的三方直供入口（8/28 元，与 BigModel 同价但条款独立）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1048576,
+    "max_input_tokens": null,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": 131072,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "reasoning_only",
+    "default_level": "max",
+    "levels": {
+      "low": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled",
+            "clear_thinking": false
+          },
+          "reasoning_effort": "low"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled",
+            "clear_thinking": false
+          },
+          "reasoning_effort": "high"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "max": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled",
+            "clear_thinking": false
+          },
+          "reasoning_effort": "max"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      }
+    },
+    "notes": "仅思考模式，强制开启思考（传 thinking.type='disabled' 报错）；reasoning_effort 支持 low / high / max（默认 max）。"
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unsupported",
+      "mode": "json_object"
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": 512
+    },
+    "batch": {
+      "status": "unsupported",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "统一在线价（智谱直供 · 强制思考）[0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1048577
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "on",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 8.0,
+        "output": 28.0,
+        "reasoning": 28.0,
+        "cache_hit_implicit": 2.0,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2a 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,pricing,specs",
+      "url": "https://help.aliyun.com/zh/model-studio/models",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "field": "data_terms,sla",
+      "url": "https://docs.bigmodel.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "data_terms.log_retention",
+    "data_terms.zero_data_retention",
+    "specs.max_tokens_includes_reasoning",
+    "quota_default",
+    "reference_latency"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2a，待人工复核）",
+  "checked_at": "2026-12-08",
+  "data_terms": {
+    "training_use": "no",
+    "training_use_detail": "三方直供阻断继承百炼条款；按智谱开放平台隐私政策，未经单独同意不用于模型训练（仍需以直供合同条款为准）",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified",
+    "notes": "三方直供模式强制阻断继承百炼自营隐私条款。"
+  },
+  "sla": {
+    "availability": "none_guaranteed_by_platform",
+    "detail": "百炼 99.9% SLA 明确不适用三方直供模型；智谱侧公开标准协议未承诺量化 SLA"
+  },
+  "notes": "用于在百炼侧对比 GLM-5.3 与 GLM-5.4，并与智谱原厂 glm-5.4@zhipu-bigmodel 做跨渠道对照。"
+}

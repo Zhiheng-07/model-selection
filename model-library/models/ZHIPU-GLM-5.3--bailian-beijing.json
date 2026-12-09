@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0",
+  "id": "ZHIPU/GLM-5.3@bailian-beijing",
+  "model": "ZHIPU/GLM-5.3",
+  "family": "glm",
+  "vendor": "智谱 AI（GLM）",
+  "channel_id": "bailian-beijing",
+  "hosting_mode": "third_party_direct",
+  "inference_provider": "智谱 AI",
+  "version_snapshot": null,
+  "filing_ref": "zhipu-chatglm",
+  "data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "百炼隐私说明为阿里云自营承诺；本条目推理由智谱 AI 提供，智谱侧 API 数据处理条款未查到",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified",
+    "notes": "三方直供模式强制阻断继承百炼自营隐私条款。"
+  },
+  "sla": {
+    "availability": "none_guaranteed_by_platform",
+    "detail": "百炼模型推理 SLA（99.9%）明确不适用三方直供的模型推理服务；智谱侧 SLA 未查到"
+  },
+  "release_status": {
+    "status": "unverified",
+    "deprecation_date": null,
+    "successor": "ZHIPU/GLM-5.4",
+    "notes": "智谱已发布旗舰 GLM-5.4 且百炼已上架 ZHIPU/GLM-5.4，待 Phase 2a 官方核查后新增/替换"
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-03",
+    "basis": "智谱官方文档称 GLM-5.3 为智谱旗舰（但已发布更新一代 GLM-5.4，5.3 实为上一代旗舰），同代另有 GLM-5.3-Flash / FlashX（2026-12-03 查阅）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1048576,
+    "max_input_tokens": null,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": 131072,
+    "max_tokens_includes_reasoning": null,
+    "notes": "max_tokens 默认 65536、最大 131072；百炼仅对阿里云直供 glm-5.3 写明 max_tokens 含思维链，未对智谱直供 ZHIPU/GLM-5.3 单独说明（max_completion_tokens 对两者均含思维链）。"
+  },
+  "reasoning": {
+    "mode": "reasoning_only",
+    "default_level": "max",
+    "levels": {
+      "low": {
+        "extra_body": {
+          "enable_thinking": true,
+          "reasoning_effort": "low"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "enable_thinking": true,
+          "reasoning_effort": "high"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "max": {
+        "extra_body": {
+          "enable_thinking": true,
+          "reasoning_effort": "max"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      }
+    },
+    "notes": "仅思考模式，不可关闭（enable_thinking 默认 true）；reasoning_effort 可选 max（默认）/ high / low。"
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unsupported",
+      "mode": "json_object",
+      "notes": "模型页能力表与智谱直供说明页存在冲突：说明页写明仅支持 JSON Object、不支持 json_schema，本条目按说明页记。"
+    },
+    "tool_calling": {
+      "status": "supported",
+      "notes": "支持 Function Calling 及 tool_stream 流式返回工具参数（默认 false）。"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": 512,
+      "notes": "隐式缓存自动开启，最少 512 token（百炼自营为 1024），无显式缓存。"
+    },
+    "batch": {
+      "status": "unsupported",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "统一在线价（智谱直供 · 仅思考模式）[0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1048577
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "on",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 8.0,
+        "output": 28.0,
+        "reasoning": 28.0,
+        "cache_hit_implicit": 2.0,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "华北 2（北京）原价，无长上下文分段；思考模式下思维链按输出单价计费。"
+  },
+  "quota_default": {
+    "rpm": 200,
+    "tpm": 3000000,
+    "max_concurrency": null,
+    "dynamic_rule": "百炼动态限流表中的 glm-5.3（500 万 TPM）仅指阿里云直供版，智谱直供以模型页 200 RPM / 3M TPM 为准"
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "init",
+      "summary": "初始核查入库（迁移自 YAML v1，强制三方直供非继承校验）"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,inference_provider,specs,pricing,quota_default",
+      "url": "https://help.aliyun.cn/zh/model-studio/glm-5-3-by-zhipu",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "reasoning,interfaces,pricing.reasoning",
+      "url": "https://help.aliyun.com/zh/model-studio/glm-zhipu",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.prompt_cache",
+      "url": "https://help.aliyun.com/zh/model-studio/context-cache",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "quota_default",
+      "url": "https://help.aliyun.com/zh/model-studio/rate-limit",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "sla",
+      "url": "https://terms.alicdn.com/legal-agreement/terms/b_end_product_protocol/20250923215800868/20250923215800868.html",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "tier,release_status",
+      "url": "https://docs.bigmodel.cn/cn/guide/models/glm-5.4.md",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "data_terms.training_use",
+    "data_terms.log_retention",
+    "data_terms.zero_data_retention",
+    "specs.max_tokens_includes_reasoning",
+    "release_status.status",
+    "reference_latency"
+  ],
+  "checked_by": "子代理核查（待人工复核）",
+  "checked_at": "2026-12-03",
+  "notes": "官方调用名为 ZHIPU/GLM-5.3（区分百炼自营 glm-5.3）。只在华北 2（北京）可用且须在控制台单独开通授权。注意与同渠道 qwen 模型共享阿里云百炼网关，备用选型时不宜互为孤岛容灾。"
+}

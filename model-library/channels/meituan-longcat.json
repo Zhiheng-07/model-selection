@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "meituan-longcat",
+  "channel_name": "美团 LongCat 开放平台",
+  "operator": "北京酷讯互动科技（美团关联方）",
+  "region": "中国大陆",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": "https://api.longcat.chat/openai",
+  "workspace_base_url_template": null,
+  "api_key_env": "LONGCAT_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "需注册 LongCat.AI 开发者账号并获取 API Key",
+    "free_quota_note": "官网按限时政策提供免费或体验额度，以控制台为准",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "《LongCat.AI 开放平台隐私政策》未见明确不用于模型训练条款，待人工逐条核查",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开服务协议未见量化 SLA 可用率承诺"
+  },
+  "watch_urls": [
+    {
+      "name": "美团 LongCat 开放平台",
+      "url": "https://longcat.chat/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)LongCat.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,onboarding,default_data_terms",
+      "url": "https://longcat.chat/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08",
+  "notes": "同时支持 Anthropic 兼容端点 https://api.longcat.chat/anthropic。"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "deepseek-official",
+  "channel_name": "DeepSeek 原厂 API（开放平台）",
+  "operator": "杭州深度求索",
+  "region": "中国大陆（官方未单列机房地域）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://api.deepseek.com",
+  "workspace_base_url_template": null,
+  "api_key_env": "DEEPSEEK_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "unverified",
+    "free_quota_note": null,
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "《DeepSeek 开放平台服务协议》（2026-04-29 生效）未明确 API 输入输出是否用于训练",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "未查到；限流按账号并发数计数，可工单申请扩容且不额外收费"
+  },
+  "watch_urls": [
+    {
+      "name": "DeepSeek API 定价与模型",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "render_mode": "static",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)deepseek-(?:v4-pro|flash).*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "default_sla",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/rate_limit/",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "checked_at": "2026-12-03",
+  "notes": "另提供 Anthropic 兼容接口 https://api.deepseek.com/anthropic 及 strict 工具调用 Beta 接口 https://api.deepseek.com/beta。"
+}

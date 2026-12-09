@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "volcengine-ark-beijing",
+  "channel_name": "火山方舟",
+  "operator": "火山引擎",
+  "region": "北京（cn-beijing）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+  "workspace_base_url_template": null,
+  "api_key_env": "ARK_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "unverified",
+    "free_quota_note": null,
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "未查到",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "未查到；定价页注明按 token 后付费适用于 SLA 与延迟要求相对低的场景，高 SLA 需求推荐 TPM 保障包"
+  },
+  "watch_urls": [
+    {
+      "name": "火山方舟模型定价",
+      "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+      "render_mode": "static",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)doubao-seed.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url",
+      "url": "https://docs.volcengine.com/docs/zh/ark/compatible-with-openai-sdk.md",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "default_sla",
+      "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "checked_at": "2026-12-03",
+  "notes": "thinking 等非标准字段通过 extra_body 传入。"
+}

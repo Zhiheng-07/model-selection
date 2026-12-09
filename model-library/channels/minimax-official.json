@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "minimax-official",
+  "channel_name": "MiniMax 开放平台",
+  "operator": "上海稀宇科技（MiniMax）",
+  "region": "中国大陆（国内节点）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://api.minimax.cn/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "MINIMAX_API_KEY",
+  "region_restrictions": "国内节点使用 api.minimax.cn（人民币结算），国际节点使用 api.minimax.io（美元结算），二者账号体系独立",
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持个人及企业实名认证",
+    "free_quota_note": null,
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "公开 API 隐私政策未见明确不用于训练与零数据留存书面承诺，待企业签约核查",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开标准 API 协议未见量化 SLA 可用率承诺"
+  },
+  "watch_urls": [
+    {
+      "name": "MiniMax 开放平台文档与定价",
+      "url": "https://platform.minimaxi.com/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)MiniMax-M[34].*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,region_restrictions,default_data_terms,default_sla",
+      "url": "https://platform.minimaxi.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08",
+  "notes": "另支持 Anthropic 兼容协议 https://api.minimax.cn/anthropic（官方推荐用于完整 Thinking 模块）。"
+}

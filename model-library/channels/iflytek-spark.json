@@ -1,0 +1,50 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "iflytek-spark",
+  "channel_name": "科大讯飞星火开放平台",
+  "operator": "科大讯飞",
+  "region": "中国大陆（等保三级）",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": "https://spark-api-open.xf-yun.com/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "SPARK_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持讯飞开放平台账号实名认证",
+    "free_quota_note": "Spark Lite 永久免费；旗舰模型常含新用户免费体验包或限时折扣",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "no",
+    "training_use_detail": "讯飞开放平台商业协议承诺保护企业调用隐私隔离，不用于未授权公开模型训练",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified",
+    "notes": "面向终端用户集成时，讯飞协议要求开发者在自身产品隐私政策中向最终用户披露集成星火大模型。"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开标准 API 协议未见量化 SLA 可用率数字；在线推理默认 20 路并发"
+  },
+  "watch_urls": [
+    {
+      "name": "讯飞开放平台与星辰 MaaS",
+      "url": "https://www.xfyun.cn/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)spark.*?(?:\\d+\\.\\d+|元|免费)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,default_data_terms,default_sla",
+      "url": "https://www.xfyun.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08",
+  "notes": "另有星辰 MaaS 兼容端点 https://maas-api.cn-huabei-1.xf-yun.com/v2；集成面向终端用户产品时须在产品隐私政策中明示使用星火大模型。"
+}

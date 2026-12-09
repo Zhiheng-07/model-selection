@@ -1,0 +1,141 @@
+{
+  "schema_version": "2.0",
+  "id": "mimo-v2.6-pro-ultraspeed@xiaomi-mimo",
+  "model": "mimo-v2.6-pro-ultraspeed",
+  "family": "mimo",
+  "vendor": "小米（MiMo）",
+  "channel_id": "xiaomi-mimo",
+  "hosting_mode": "first_party",
+  "inference_provider": "小米",
+  "version_snapshot": null,
+  "filing_ref": "xiaomi-mimo",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-08",
+    "basis": "小米 MiMo 旗舰 20 倍超快推理档（30/60 元，不支持 Batch）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video",
+      "audio"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "supported",
+      "mode": "json_schema"
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unsupported",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "UltraSpeed 超快推理 [0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 30.0,
+        "output": 60.0,
+        "reasoning": 60.0,
+        "cache_hit_implicit": 0.25,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2a 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,interfaces,pricing",
+      "url": "https://platform.xiaomimimo.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "quota_default",
+    "reference_latency",
+    "data_terms.training_use",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2a，待人工复核）",
+  "checked_at": "2026-12-08"
+}

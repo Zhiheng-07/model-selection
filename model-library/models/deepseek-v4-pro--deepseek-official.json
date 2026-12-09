@@ -1,0 +1,263 @@
+{
+  "schema_version": "2.0",
+  "id": "deepseek-v4-pro@deepseek-official",
+  "model": "deepseek-v4-pro",
+  "family": "deepseek",
+  "vendor": "深度求索（DeepSeek）",
+  "channel_id": "deepseek-official",
+  "hosting_mode": "first_party",
+  "inference_provider": "深度求索",
+  "version_snapshot": null,
+  "filing_ref": "deepseek-chat",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null,
+    "notes": "2026-08-13 上线 DeepSeek-V4-Pro；官方曾计划 2026-09-14 后停止服务，现公告继续提供但声明如有变动另行通知（无固定快照调用名）。"
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-03",
+    "basis": "DeepSeek API 仅提供 deepseek-flash 与 deepseek-v4-pro；v4-pro 为 Pro 档且单价最高（高峰输出 27 vs 8），注意其属 V4 代而 flash 已升至 V4.1 且 v4-pro 不支持图像理解（2026-12-03 查阅）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": 393216,
+    "max_reasoning_tokens": 131072,
+    "max_tokens_includes_reasoning": null,
+    "notes": "官方写法 1M；max_tokens 取值 1–393216，未设时非思考默认 8K、思考默认 64K（reasoning_effort=max 时 128K）；是否含思维链官方未逐字说明。"
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "high",
+    "levels": {
+      "off": {
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": null,
+        "notes": "亦可使用 reasoning_effort=none 关闭思考。"
+      },
+      "low": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "low"
+        },
+        "temperature_default": null,
+        "temperature_supported": false,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "high"
+        },
+        "temperature_default": null,
+        "temperature_supported": false,
+        "budget_param": "reasoning_effort"
+      },
+      "max": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "max"
+        },
+        "temperature_default": null,
+        "temperature_supported": false,
+        "budget_param": "reasoning_effort"
+      }
+    },
+    "notes": "思考模式下 temperature 与 top_p 设置不生效（不报错；启用工具调用时 top_p 固定 0.95，否则 1.0）。"
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unsupported",
+      "mode": "json_object",
+      "notes": "response_format 仅支持 text / json_object（无 json_schema）；工具调用另有 strict 模式 Beta（base_url 改用 https://api.deepseek.com/beta）。"
+    },
+    "tool_calling": {
+      "status": "supported",
+      "notes": "支持 Tool Calls（含 Beta strict 模式）。"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null,
+      "notes": "上下文硬盘缓存对所有用户默认开启，无需改代码；尽力而为不保证命中，闲置几小时到几天清空。"
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {
+      "peak": {
+        "tz": "Asia/Shanghai",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ],
+        "exclude_cn_holidays": true,
+        "ranges": [
+          "09:00-12:00",
+          "14:00-18:00"
+        ]
+      },
+      "offpeak": {
+        "tz": "Asia/Shanghai",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "exclude_cn_holidays": false,
+        "ranges": [
+          "00:00-09:00",
+          "12:00-14:00",
+          "18:00-24:00"
+        ]
+      }
+    },
+    "tiers": [
+      {
+        "label": "高峰时段",
+        "when": {
+          "input_tokens": [
+            0,
+            null
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "peak",
+          "service_tier": "standard"
+        },
+        "input": 9.0,
+        "output": 27.0,
+        "reasoning": 27.0,
+        "cache_hit_implicit": 0.3,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      },
+      {
+        "label": "空闲时段",
+        "when": {
+          "input_tokens": [
+            0,
+            null
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "offpeak",
+          "service_tier": "standard"
+        },
+        "input": 4.5,
+        "output": 13.5,
+        "reasoning": 13.5,
+        "cache_hit_implicit": 0.15,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "空闲时段价格为高峰时段的一半；周六日及法定节假日全天按空闲时段计费。"
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": 500,
+    "dynamic_rule": "限流按每账号并发计，与 API Key 无关，超限返回 429；可工单扩容不额外收费"
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "init",
+      "summary": "初始核查入库（迁移自 YAML v1）"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,interfaces,pricing",
+      "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "reasoning",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/thinking_mode/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.strict_json",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/json_mode/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.tool_calling",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/tool_calls/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.prompt_cache",
+      "url": "https://api-docs.deepseek.com/zh-cn/guides/kv_cache/",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "release_status,quota_default",
+      "url": "https://api-docs.deepseek.com/zh-cn/updates/",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "data_terms.training_use",
+    "data_terms.log_retention",
+    "data_terms.zero_data_retention",
+    "specs.max_tokens_includes_reasoning",
+    "interfaces.batch",
+    "sla.availability",
+    "reference_latency"
+  ],
+  "checked_by": "子代理核查（待人工复核）",
+  "checked_at": "2026-12-03",
+  "notes": "存在后续变动或停止提供服务的风险，选型时需持续关注。"
+}

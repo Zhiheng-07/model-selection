@@ -1,0 +1,54 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "zhipu-bigmodel",
+  "channel_name": "智谱开放平台（BigModel）",
+  "operator": "北京智谱华章科技",
+  "region": "中国大陆（官方未单列机房地域）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://open.bigmodel.cn/api/paas/v4",
+  "workspace_base_url_template": null,
+  "api_key_env": "ZHIPU_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持个人及企业实名认证",
+    "free_quota_note": "新注册或资源包/GLM Coding Plan 活动按控制台实时政策为准",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "no",
+    "training_use_detail": "智谱开放平台隐私政策与数据处理原则明示：未经单独同意不会将 API 输入输出用于模型训练或优化",
+    "log_retention": "成功请求响应后不长期留存；失败请求体最多临时保留 30 天用于排错（自动脱敏 API Key）",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开标准服务协议未承诺量化可用率数字；99.x% SLA 需通过企业专属版/商务合同约定"
+  },
+  "watch_urls": [
+    {
+      "name": "智谱 BigModel 官方文档与定价",
+      "url": "https://docs.bigmodel.cn/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)GLM-5.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,models_api_supported",
+      "url": "https://docs.bigmodel.cn/",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "field": "default_data_terms,default_sla",
+      "url": "https://open.bigmodel.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08",
+  "notes": "另支持 OpenAI Response 协议 https://open.bigmodel.cn/api/v1 及 Anthropic 兼容协议 https://open.bigmodel.cn/api/anthropic。"
+}

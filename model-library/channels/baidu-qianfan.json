@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "baidu-qianfan",
+  "channel_name": "百度智能云千帆",
+  "operator": "百度智能云",
+  "region": "中国大陆",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": "https://qianfan.baidubce.com/v2",
+  "workspace_base_url_template": null,
+  "api_key_env": "QIANFAN_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持个人及企业百度云实名认证",
+    "free_quota_note": null,
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "no",
+    "training_use_detail": "百度千帆商业化企业级 API 承诺用户输入与输出不默认用于基础模型二次训练",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": "99.9%",
+    "detail": "百度智能云千帆正式推理服务 SLA（商业化稳定版适用，公测/Preview 及免费版本不适用赔偿条款）"
+  },
+  "watch_urls": [
+    {
+      "name": "百度智能云千帆模型服务",
+      "url": "https://cloud.baidu.com/product/wenxinworkshop",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)ERNIE-5.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,default_data_terms,default_sla",
+      "url": "https://cloud.baidu.com/product/wenxinworkshop",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08"
+}

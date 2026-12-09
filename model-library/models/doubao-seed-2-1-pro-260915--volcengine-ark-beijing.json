@@ -1,0 +1,242 @@
+{
+  "schema_version": "2.0",
+  "id": "doubao-seed-2-1-pro-260915@volcengine-ark-beijing",
+  "model": "doubao-seed-2-1-pro-260915",
+  "family": "doubao",
+  "vendor": "字节跳动（豆包）",
+  "channel_id": "volcengine-ark-beijing",
+  "hosting_mode": "cloud_hosted",
+  "inference_provider": "火山引擎（火山方舟）",
+  "version_snapshot": "doubao-seed-2-1-pro-260915",
+  "filing_ref": "doubao-yunque",
+  "release_status": {
+    "status": "unverified",
+    "deprecation_date": null,
+    "successor": null,
+    "notes": "列在推荐模型中且未见下线公告，但未见明确 GA/Preview 标签。"
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-03",
+    "basis": "火山方舟文本生成推荐模型中，豆包 2.1 系列有 pro / lite / turbo 三档，pro 单价最高（6/30 vs turbo 3/15、lite 0.8/2.7），按产品线定位与定价归档（2026-12-03 查阅）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image",
+      "video"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1048576,
+    "max_input_tokens": null,
+    "max_output_tokens": 262144,
+    "max_reasoning_tokens": 262144,
+    "max_tokens_includes_reasoning": false,
+    "notes": "max_tokens 默认 4096、最大回答 256K（不含思维链）；最大思维链 256K；另有 max_completion_tokens 同时限制回答+思维链。"
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "high",
+    "levels": {
+      "off": {
+        "extra_body": {
+          "thinking": {
+            "type": "disabled"
+          }
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": null,
+        "notes": "亦支持 reasoning_effort=minimal（none 映射为 minimal）关闭思考。"
+      },
+      "low": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "low"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      },
+      "high": {
+        "extra_body": {
+          "thinking": {
+            "type": "enabled"
+          },
+          "reasoning_effort": "high"
+        },
+        "temperature_default": 1.0,
+        "temperature_supported": true,
+        "budget_param": "reasoning_effort"
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "beta",
+      "mode": "json_schema",
+      "notes": "response_format=json_schema 且 strict: true；官方标注为 Beta、可用性可能波动需谨慎用于生产，使用 TPM 保障包时不支持。"
+    },
+    "tool_calling": {
+      "status": "supported",
+      "notes": "支持函数调用及知识库/MCP/联网插件/搜索/图像处理等能力。"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": true,
+      "min_tokens": 1024,
+      "notes": "隐式缓存自动启用、默认门槛至少 1024 token、不收存储费；显式缓存仅 Responses API 且按小时收存储费，二者不能同时生效。"
+    },
+    "batch": {
+      "status": "supported",
+      "max_context_tokens": 1048576,
+      "notes": "定价页列有批量推理价格，但文档注明后续模型不再支持 Batch Chat API（是否含 2.1 本身待复核）；批量推理不返回思考摘要。"
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "multimodal_billing_note": "视觉理解支持图片/视频输入，使用图片/视频按实际换算 token 计费。",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "在线推理（常规）[0, 1024K]",
+        "when": {
+          "input_tokens": [
+            0,
+            1048577
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 6.0,
+        "output": 30.0,
+        "reasoning": 30.0,
+        "cache_hit_implicit": 1.2,
+        "cache_hit_explicit": 1.2,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": 0.017
+      },
+      {
+        "label": "在线推理（低优 flex_low_priority）[0, 1024K]",
+        "when": {
+          "input_tokens": [
+            0,
+            1048577
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "flex_low_priority"
+        },
+        "input": 3.0,
+        "output": 15.0,
+        "reasoning": 15.0,
+        "cache_hit_implicit": 1.2,
+        "cache_hit_explicit": 1.2,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      },
+      {
+        "label": "批量推理（batch）[0, 1024K]",
+        "when": {
+          "input_tokens": [
+            0,
+            1048577
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "batch"
+        },
+        "input": 3.0,
+        "output": 15.0,
+        "reasoning": 15.0,
+        "cache_hit_implicit": 1.2,
+        "cache_hit_explicit": 1.2,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "无长上下文分段；暂不支持 TPM 保障包；显式缓存按自然小时收 0.017 元/百万 token/小时存储费（隐式不收费）。"
+  },
+  "quota_default": {
+    "rpm": 500,
+    "tpm": 1000000,
+    "max_concurrency": null,
+    "dynamic_rule": "官方说明为非刚性保障，受平台负载与调用方式影响"
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-03",
+      "type": "init",
+      "summary": "初始核查入库（迁移自 YAML v1）"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,version_snapshot,specs,quota_default,interfaces",
+      "url": "https://docs.volcengine.com/docs/ark/model-list?lang=zh",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "pricing,tier",
+      "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "reasoning",
+      "url": "https://docs.volcengine.com/docs/zh/ark/deep-thinking.md",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.prompt_cache,pricing.cache_storage_per_hour",
+      "url": "https://docs.volcengine.com/docs/zh/ark/context-cache.md",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.strict_json",
+      "url": "https://docs.volcengine.com/docs/zh/ark/structured-output-beta.md",
+      "checked_at": "2026-12-03"
+    },
+    {
+      "field": "interfaces.batch",
+      "url": "https://docs.volcengine.com/docs/zh/ark/batch-inference.md",
+      "checked_at": "2026-12-03"
+    }
+  ],
+  "unverified": [
+    "data_terms.training_use",
+    "data_terms.log_retention",
+    "data_terms.zero_data_retention",
+    "sla.availability",
+    "release_status.status",
+    "reference_latency"
+  ],
+  "checked_by": "子代理核查（待人工复核）",
+  "checked_at": "2026-12-03",
+  "notes": "另有旧版 doubao-seed-2-1-pro-260628（上下文 256K）。使用视觉理解功能时，逐项图像/视频规范待调用前核对。"
+}

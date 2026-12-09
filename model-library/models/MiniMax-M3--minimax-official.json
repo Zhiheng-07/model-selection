@@ -1,0 +1,144 @@
+{
+  "schema_version": "2.0",
+  "id": "MiniMax-M3@minimax-official",
+  "model": "MiniMax-M3",
+  "family": "minimax",
+  "vendor": "MiniMax",
+  "channel_id": "minimax-official",
+  "hosting_mode": "first_party",
+  "inference_provider": "MiniMax",
+  "version_snapshot": null,
+  "filing_ref": "minimax-abab",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "均衡主力",
+    "judged_at": "2026-12-08",
+    "basis": "MiniMax 主力均衡档（≤512K 区间 2.1/8.4 元）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text",
+      "image"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准上下文 [0, 512K]",
+        "when": {
+          "input_tokens": [
+            0,
+            524289
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 2.1,
+        "output": 8.4,
+        "reasoning": 8.4,
+        "cache_hit_implicit": 0.42,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ],
+    "notes": "上下文超过 512K 后的阶梯价暂未查全（仅收录 ≤512K 明确单价；>512K 将提示未匹配）。"
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2a 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,pricing",
+      "url": "https://platform.minimaxi.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "pricing.tiers_gt_512k",
+    "specs.max_output_tokens",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "data_terms.training_use",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2a，待人工复核）",
+  "checked_at": "2026-12-08"
+}

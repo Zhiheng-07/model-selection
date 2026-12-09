@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "stepfun-official",
+  "channel_name": "阶跃星辰开放平台（StepFun）",
+  "operator": "上海阶跃星辰智能科技",
+  "region": "中国大陆（官方未单列机房地域）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://api.stepfun.com/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "STEPFUN_API_KEY",
+  "region_restrictions": "常规按量接口为 api.stepfun.com/v1；Step Plan 包月订阅接口为 api.stepfun.com/step_plan/v1",
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持手机号注册及企业实名认证",
+    "free_quota_note": "新注册通常含初始体验额度；另提供 Plus/Pro/Max 档 Step Plan 包月订阅",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "no",
+    "training_use_detail": "阶跃星辰面向开发者与企业的 API 协议明示：用户的 API 调用数据及上传内容不会用于模型训练",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开标准 API 协议未见量化 SLA 可用率承诺；限速（RPM/TPM）随累计充值金额分档"
+  },
+  "watch_urls": [
+    {
+      "name": "阶跃星辰开放平台模型与定价",
+      "url": "https://platform.stepfun.com/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)step-(?:5|3\\.[57]).*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,onboarding,default_data_terms,default_sla",
+      "url": "https://platform.stepfun.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08"
+}

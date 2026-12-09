@@ -1,0 +1,143 @@
+{
+  "schema_version": "2.0",
+  "id": "Ling-2.5-1T@ant-ling-studio",
+  "model": "Ling-2.5-1T",
+  "family": "bailing",
+  "vendor": "蚂蚁集团（百灵）",
+  "channel_id": "ant-ling-studio",
+  "hosting_mode": "first_party",
+  "inference_provider": "蚂蚁集团",
+  "version_snapshot": null,
+  "filing_ref": "ant-bailing",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "能力靠前",
+    "judged_at": "2026-12-08",
+    "basis": "蚂蚁万亿参数混合线性注意力旗舰即时模型（4/16 元）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null,
+    "notes": "原生 256K 上下文，经 YaRN 扩展可达 1M Token。"
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": null,
+      "explicit": null,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "标准按量在线 [0, 1M]",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 4.0,
+        "output": 16.0,
+        "reasoning": 16.0,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2b 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,pricing",
+      "url": "https://www.antgroup.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "specs.max_output_tokens",
+    "interfaces.strict_json",
+    "interfaces.prompt_cache",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "data_terms.training_use",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2b，待人工复核）",
+  "checked_at": "2026-12-08"
+}

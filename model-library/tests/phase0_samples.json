@@ -1,0 +1,1351 @@
+{
+  "description": "Phase 0 Schema 样本试填验证集（覆盖 15 家国内原厂与云 MaaS 最复杂计价与协议边界，仅用于校验 Schema 表达力与算费引擎，正式数据将在 Phase 2 逐条核对官方网页）",
+  "filings": {
+    "schema_version": "2.0",
+    "filings": {
+      "tongyi-qianwen": {
+        "status": "已备案",
+        "model_filing_name": "通义千问大模型",
+        "filing_entity": "阿里巴巴达摩院（杭州）科技有限公司",
+        "model_filing_no": "ZheJiang-TongYiQianWen-20230901",
+        "model_filing_date": "2023-09-12",
+        "algorithm_filing_name": "达摩院交互式多能型合成算法",
+        "algorithm_filing_no": "网信算备330110507206401230035号",
+        "version_granularity": "service_level",
+        "sources": ["https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm"],
+        "checked_at": "2026-12-08"
+      },
+      "doubao-yunque": {
+        "status": "已备案",
+        "model_filing_name": "云雀大模型",
+        "filing_entity": "北京抖音信息服务有限公司",
+        "model_filing_no": "Beijing-YunQue-20230821",
+        "model_filing_date": "2023-08-31",
+        "algorithm_filing_name": "豆包企业版大模型算法",
+        "algorithm_filing_no": "网信算备110108823483901230065号",
+        "version_granularity": "service_level",
+        "sources": ["https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm"],
+        "checked_at": "2026-12-08"
+      },
+      "deepseek-chat": {
+        "status": "已备案",
+        "model_filing_name": "求索对话DeepSeek Chat",
+        "filing_entity": "北京深度求索人工智能基础技术研究有限公司",
+        "model_filing_no": "Beijing-DeepseekChat-202404280016",
+        "model_filing_date": "2024-05-13",
+        "algorithm_filing_name": "DeepSeek 大语言模型算法",
+        "algorithm_filing_no": "网信算备110108970550101240011号",
+        "version_granularity": "service_level",
+        "sources": ["https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm"],
+        "checked_at": "2026-12-08"
+      },
+      "zhipu-chatglm": {
+        "status": "已备案",
+        "model_filing_name": "智谱清言（ChatGLM）",
+        "filing_entity": "北京智谱华章科技有限公司",
+        "model_filing_no": "Beijing-ChatGLM-20230821",
+        "model_filing_date": "2023-08-31",
+        "algorithm_filing_name": "智谱交互式内容生成算法",
+        "algorithm_filing_no": "网信算备110108105858001230027号",
+        "version_granularity": "service_level",
+        "sources": ["https://www.cac.gov.cn/2024-04/02/c_1713729983803145.htm"],
+        "checked_at": "2026-12-08"
+      },
+      "other-sample-filing": {
+        "status": "未查到",
+        "model_filing_name": "Phase 0 试填占位备案条目",
+        "filing_entity": "待 Phase 2 逐条核查官方公示",
+        "model_filing_no": null,
+        "model_filing_date": null,
+        "algorithm_filing_name": null,
+        "algorithm_filing_no": null,
+        "version_granularity": "unverified",
+        "sources": ["https://www.cac.gov.cn/"],
+        "checked_at": "2026-12-08",
+        "notes": "Phase 0 试填校验样本，正式备案号将在 Phase 2 逐家核查"
+      }
+    }
+  },
+  "channels": [
+    {
+      "schema_version": "2.0",
+      "channel_id": "bailian-beijing",
+      "channel_name": "阿里云百炼",
+      "operator": "阿里云",
+      "region": "华北 2（北京）",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "workspace_base_url_template": "https://{WorkspaceId}.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+      "api_key_env": "DASHSCOPE_API_KEY",
+      "region_restrictions": "API Key 按地域绑定北京",
+      "models_api_supported": true,
+      "onboarding": { "auth_requirement": "个人/企业实名" },
+      "default_data_terms": { "training_use": "no", "log_retention": "未列明时长", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": "99.9%", "detail": "不适用三方直供与免费功能" },
+      "watch_urls": [{ "name": "百炼模型页", "url": "https://help.aliyun.com/zh/model-studio/models", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "qwen" } }],
+      "sources": [{ "field": "base_url", "url": "https://help.aliyun.com/zh/model-studio/models", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "volcengine-ark-beijing",
+      "channel_name": "火山方舟",
+      "operator": "火山引擎",
+      "region": "北京（cn-beijing）",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://ark.cn-beijing.volces.com/api/v3",
+      "api_key_env": "ARK_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "按量后付费无书面 SLA；高 SLA 需购 TPM 保障包" },
+      "watch_urls": [{ "name": "方舟定价", "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md", "render_mode": "static", "extract": { "type": "regex", "pattern": "doubao" } }],
+      "sources": [{ "field": "base_url", "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "deepseek-official",
+      "channel_name": "DeepSeek 原厂",
+      "operator": "深度求索",
+      "region": "中国大陆",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://api.deepseek.com",
+      "api_key_env": "DEEPSEEK_API_KEY",
+      "region_restrictions": null,
+      "models_api_supported": true,
+      "onboarding": { "auth_requirement": "手机号/实名" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "未查到书面 SLA" },
+      "watch_urls": [{ "name": "DeepSeek 定价", "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/", "render_mode": "static", "extract": { "type": "regex", "pattern": "deepseek" } }],
+      "sources": [{ "field": "base_url", "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "zhipu-official",
+      "channel_name": "智谱开放平台",
+      "operator": "智谱 AI",
+      "region": "中国大陆",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://open.bigmodel.cn/api/paas/v4",
+      "api_key_env": "ZHIPU_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "BigModel 定价", "url": "https://docs.bigmodel.cn/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "glm" } }],
+      "sources": [{ "field": "base_url", "url": "https://docs.bigmodel.cn/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "moonshot-official",
+      "channel_name": "Kimi 开放平台",
+      "operator": "月之暗面",
+      "region": "中国大陆",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://api.moonshot.cn/v1",
+      "api_key_env": "MOONSHOT_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "Kimi 模型页", "url": "https://platform.kimi.com/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "kimi" } }],
+      "sources": [{ "field": "base_url", "url": "https://platform.kimi.com/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "minimax-official",
+      "channel_name": "MiniMax 开放平台",
+      "operator": "MiniMax",
+      "region": "中国大陆",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://api.minimaxi.com/v1",
+      "api_key_env": "MINIMAX_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "MiniMax 定价", "url": "https://platform.minimaxi.com/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "MiniMax" } }],
+      "sources": [{ "field": "base_url", "url": "https://platform.minimaxi.com/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "mimo-official",
+      "channel_name": "小米 MiMo 开放平台",
+      "operator": "小米",
+      "region": "中国大陆",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://api.xiaomimimo.com/v1",
+      "api_key_env": "MIMO_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "MiMo 定价", "url": "https://platform.xiaomimimo.com/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "mimo" } }],
+      "sources": [{ "field": "base_url", "url": "https://platform.xiaomimimo.com/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "stepfun-official",
+      "channel_name": "阶跃星辰开放平台",
+      "operator": "阶跃星辰",
+      "region": "中国大陆",
+      "pool": "core",
+      "openai_compatible": true,
+      "base_url": "https://api.stepfun.com/v1",
+      "api_key_env": "STEPFUN_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "阶跃模型页", "url": "https://platform.stepfun.com/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "step-" } }],
+      "sources": [{ "field": "base_url", "url": "https://platform.stepfun.com/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "longcat-official",
+      "channel_name": "美团 LongCat 开放平台",
+      "operator": "美团",
+      "region": "中国大陆",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://api.longcat.chat/openai/v1",
+      "api_key_env": "LONGCAT_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "LongCat 文档", "url": "https://longcat.chat/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "LongCat" } }],
+      "sources": [{ "field": "base_url", "url": "https://longcat.chat/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "ant-ling-official",
+      "channel_name": "蚂蚁百灵 Ling Studio",
+      "operator": "蚂蚁集团",
+      "region": "中国大陆",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://api.tbox.cn/api/llm/v1",
+      "api_key_env": "ANT_LING_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "百灵开放平台", "url": "https://www.tbox.cn/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "Ling|Ring" } }],
+      "sources": [{ "field": "base_url", "url": "https://www.tbox.cn/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "tencent-tokenhub",
+      "channel_name": "腾讯云 TokenHub",
+      "operator": "腾讯云",
+      "region": "中国大陆",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://api.hunyuan.cloud.tencent.com/v1",
+      "api_key_env": "HUNYUAN_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "企业/个人实名" },
+      "default_data_terms": { "training_use": "no", "log_retention": "按腾讯云协议", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": "99.9%", "detail": "商用 SLA（活动期/预览模型除外）" },
+      "watch_urls": [{ "name": "混元定价页", "url": "https://cloud.tencent.com/document/product/1729/97731", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "hy" } }],
+      "sources": [{ "field": "base_url", "url": "https://cloud.tencent.com/document/product/1729/97731", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "baidu-qianfan-beijing",
+      "channel_name": "百度智能云千帆",
+      "operator": "百度智能云",
+      "region": "北京",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://qianfan.baidubce.com/v2",
+      "api_key_env": "QIANFAN_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "百度云实名" },
+      "default_data_terms": { "training_use": "no", "log_retention": "按千帆协议", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": "99.9%", "detail": "千帆商用 SLA" },
+      "watch_urls": [{ "name": "千帆计费页", "url": "https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "ERNIE" } }],
+      "sources": [{ "field": "base_url", "url": "https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "xfyun-spark",
+      "channel_name": "讯飞开放平台",
+      "operator": "科大讯飞",
+      "region": "中国大陆",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://spark-api-open.xf-yun.com/v1",
+      "api_key_env": "SPARK_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "星火定价页", "url": "https://www.xfyun.cn/doc/spark/Web.html", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "Spark" } }],
+      "sources": [{ "field": "base_url", "url": "https://www.xfyun.cn/doc/spark/Web.html", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "sensetime-nova",
+      "channel_name": "商汤日日新开放平台",
+      "operator": "商汤科技",
+      "region": "中国大陆",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://api.sensenova.cn/compatible-mode/v1",
+      "api_key_env": "SENSENOVA_API_KEY",
+      "region_restrictions": null,
+      "onboarding": { "auth_requirement": "实名认证" },
+      "default_data_terms": { "training_use": "unverified", "log_retention": "unverified", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": null, "detail": "待核查" },
+      "watch_urls": [{ "name": "日日新文档", "url": "https://platform.sensenova.cn/doc", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "SenseNova" } }],
+      "sources": [{ "field": "base_url", "url": "https://platform.sensenova.cn/doc", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "channel_id": "huawei-modelarts",
+      "channel_name": "华为云 ModelArts Studio",
+      "operator": "华为云",
+      "region": "中国大陆",
+      "pool": "extended",
+      "openai_compatible": true,
+      "base_url": "https://api.modelarts-maas.com/v1",
+      "api_key_env": "MODELARTS_API_KEY",
+      "region_restrictions": "按华为云区域划分",
+      "onboarding": { "auth_requirement": "华为云实名" },
+      "default_data_terms": { "training_use": "no", "log_retention": "按华为云协议", "zero_data_retention": "unverified" },
+      "default_sla": { "availability": "99.9%", "detail": "华为云商用 SLA" },
+      "watch_urls": [{ "name": "盘古 ModelArts 页", "url": "https://support.huaweicloud.com/usermanual-maas-modelarts/", "render_mode": "dynamic", "extract": { "type": "regex", "pattern": "Pangu" } }],
+      "sources": [{ "field": "base_url", "url": "https://support.huaweicloud.com/usermanual-maas-modelarts/", "checked_at": "2026-12-08" }],
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "models": [
+    {
+      "schema_version": "2.0",
+      "id": "qwen3.7-plus@bailian-beijing",
+      "model": "qwen3.7-plus",
+      "family": "qwen",
+      "vendor": "阿里云（通义千问）",
+      "channel_id": "bailian-beijing",
+      "hosting_mode": "cloud_hosted",
+      "inference_provider": "阿里云百炼",
+      "version_snapshot": "qwen3.7-plus-2026-05-26",
+      "filing_ref": "tongyi-qianwen",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "均衡主力", "judged_at": "2026-12-03", "basis": "A1: 整单阶梯 + 显/隐式缓存 + Batch" },
+      "specs": {
+        "input_modalities": ["text", "image", "video"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1000000,
+        "max_input_tokens": 991808,
+        "max_output_tokens": 131072,
+        "max_reasoning_tokens": 262144,
+        "max_tokens_includes_reasoning": false
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "enable_thinking": false }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "enable_thinking": true }, "temperature_default": 0.6, "temperature_supported": true, "budget_param": "thinking_budget" }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "supported", "mode": "json_schema" },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": true, "min_tokens": 1024 },
+        "batch": { "status": "supported", "max_context_tokens": 262144 }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "标准上下文 [0, 256K) 在线",
+            "when": { "input_tokens": [0, 262144], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 2.0, "output": 8.0, "reasoning": 8.0,
+            "cache_hit_implicit": 0.4, "cache_hit_explicit": 0.2, "cache_write_explicit": 2.5, "cache_storage_per_hour": null
+          },
+          {
+            "label": "长上下文 [256K, 1M] 在线",
+            "when": { "input_tokens": [262144, 1000001], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 6.0, "output": 24.0, "reasoning": 24.0,
+            "cache_hit_implicit": 1.2, "cache_hit_explicit": 0.6, "cache_write_explicit": 7.5, "cache_storage_per_hour": null
+          },
+          {
+            "label": "Batch [0, 256K)",
+            "when": { "input_tokens": [0, 262144], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "batch" },
+            "input": 1.0, "output": 4.0, "reasoning": 4.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": 30000, "tpm": 5000000, "max_concurrency": null, "dynamic_rule": null },
+      "reference_latency": { "output_tps": 53, "ttft_ms": null, "thinking_latency_multiplier": 3.0 },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "pricing", "url": "https://help.aliyun.com/zh/model-studio/qwen3-7-plus", "checked_at": "2026-12-03" }],
+      "unverified": ["data_terms.zero_data_retention"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "doubao-seed-2-1-pro-260915@volcengine-ark-beijing",
+      "model": "doubao-seed-2-1-pro-260915",
+      "family": "doubao",
+      "vendor": "字节跳动（豆包）",
+      "channel_id": "volcengine-ark-beijing",
+      "hosting_mode": "cloud_hosted",
+      "inference_provider": "火山引擎",
+      "version_snapshot": "doubao-seed-2-1-pro-260915",
+      "filing_ref": "doubao-yunque",
+      "call_model_override": "ep-20260915-sample",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-03", "basis": "A2: 输入×输出组合阶梯 + flex_low_priority + 缓存存储费 + ep-xxx覆写" },
+      "specs": {
+        "input_modalities": ["text", "image", "video"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1048576,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 262144,
+        "max_reasoning_tokens": 262144,
+        "max_tokens_includes_reasoning": false
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "high",
+        "levels": {
+          "off": { "extra_body": { "thinking": { "type": "disabled" } }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null },
+          "low": { "extra_body": { "thinking": { "type": "enabled" }, "reasoning_effort": "low" }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null },
+          "high": { "extra_body": { "thinking": { "type": "enabled" }, "reasoning_effort": "high" }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "beta", "mode": "json_schema" },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": true, "min_tokens": 1024 },
+        "batch": { "status": "supported", "max_context_tokens": 1048576 }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "常规在线·短输入短输出 [0,128K)×[0,4K)",
+            "when": { "input_tokens": [0, 131072], "output_tokens": [0, 4096], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 6.0, "output": 30.0, "reasoning": 30.0,
+            "cache_hit_implicit": 1.2, "cache_hit_explicit": 1.2, "cache_write_explicit": 6.0, "cache_storage_per_hour": 0.017
+          },
+          {
+            "label": "常规在线·长输出或长输入",
+            "when": { "input_tokens": [0, 1048577], "output_tokens": [4096, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 10.0, "output": 40.0, "reasoning": 40.0,
+            "cache_hit_implicit": 2.0, "cache_hit_explicit": 2.0, "cache_write_explicit": 10.0, "cache_storage_per_hour": 0.017
+          },
+          {
+            "label": "在线低优 flex_low_priority",
+            "when": { "input_tokens": [0, 1048577], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "flex_low_priority" },
+            "input": 3.0, "output": 15.0, "reasoning": 15.0,
+            "cache_hit_implicit": 1.2, "cache_hit_explicit": 1.2, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": 500, "tpm": 1000000, "max_concurrency": null, "dynamic_rule": null },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本（验证组合区间与低优档）" }],
+      "sources": [{ "field": "pricing", "url": "https://docs.volcengine.com/docs/zh/ark/model-pricing.md", "checked_at": "2026-12-03" }],
+      "unverified": ["data_terms.training_use", "reference_latency.output_tps"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "deepseek-v4-pro@deepseek-official",
+      "model": "deepseek-v4-pro",
+      "family": "deepseek",
+      "vendor": "深度求索（DeepSeek）",
+      "channel_id": "deepseek-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "深度求索",
+      "version_snapshot": null,
+      "filing_ref": "deepseek-chat",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-03", "basis": "A3: 峰谷具体时段 + max_concurrency + 4档思考" },
+      "specs": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1000000,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 393216,
+        "max_reasoning_tokens": 393216,
+        "max_tokens_includes_reasoning": null
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "high",
+        "levels": {
+          "off": { "extra_body": { "thinking": { "type": "disabled" } }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null },
+          "low": { "extra_body": { "thinking": { "type": "enabled" }, "reasoning_effort": "low" }, "temperature_default": null, "temperature_supported": false, "budget_param": null },
+          "high": { "extra_body": { "thinking": { "type": "enabled" }, "reasoning_effort": "high" }, "temperature_default": null, "temperature_supported": false, "budget_param": null },
+          "max": { "extra_body": { "thinking": { "type": "enabled" }, "reasoning_effort": "max" }, "temperature_default": null, "temperature_supported": false, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unsupported", "mode": "json_object" },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 64 },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {
+          "peak": { "tz": "Asia/Shanghai", "weekdays": [1, 2, 3, 4, 5], "exclude_cn_holidays": true, "ranges": ["09:00-12:00", "14:00-18:00"] },
+          "offpeak": { "tz": "Asia/Shanghai", "weekdays": [1, 2, 3, 4, 5, 6, 7], "exclude_cn_holidays": false, "ranges": ["00:00-09:00", "12:00-14:00", "18:00-24:00"] }
+        },
+        "tiers": [
+          {
+            "label": "高峰时段",
+            "when": { "input_tokens": [0, 1000001], "output_tokens": [0, null], "thinking": "any", "time_window": "peak", "service_tier": "standard" },
+            "input": 9.0, "output": 27.0, "reasoning": 27.0,
+            "cache_hit_implicit": 0.3, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": "空闲时段",
+            "when": { "input_tokens": [0, 1000001], "output_tokens": [0, null], "thinking": "any", "time_window": "offpeak", "service_tier": "standard" },
+            "input": 4.5, "output": 13.5, "reasoning": 13.5,
+            "cache_hit_implicit": 0.15, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": 500, "dynamic_rule": null },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "pricing", "url": "https://api-docs.deepseek.com/zh-cn/quick_start/pricing/", "checked_at": "2026-12-03" }],
+      "unverified": ["version_snapshot", "specs.max_tokens_includes_reasoning"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "ZHIPU/GLM-5.4@bailian-beijing",
+      "model": "ZHIPU/GLM-5.4",
+      "family": "glm",
+      "vendor": "智谱 AI（GLM）",
+      "channel_id": "bailian-beijing",
+      "hosting_mode": "third_party_direct",
+      "inference_provider": "智谱 AI",
+      "version_snapshot": null,
+      "filing_ref": "zhipu-chatglm",
+      "data_terms": {
+        "training_use": "unverified",
+        "log_retention": "unverified",
+        "zero_data_retention": "unverified",
+        "notes": "三方直供模型，不继承百炼平台自营数据条款"
+      },
+      "sla": {
+        "availability": null,
+        "detail": "百炼 99.9% SLA 明确不适用三方直供模型"
+      },
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "A4: third_party_direct 条件必填 + reasoning_only" },
+      "specs": {
+        "input_modalities": ["text", "image", "video"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1048576,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 131072,
+        "max_reasoning_tokens": 131072,
+        "max_tokens_includes_reasoning": null
+      },
+      "reasoning": {
+        "mode": "reasoning_only",
+        "default_level": "max",
+        "levels": {
+          "low": { "extra_body": { "reasoning_effort": "low" }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null },
+          "max": { "extra_body": { "reasoning_effort": "max" }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unsupported", "mode": "json_object" },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 512 },
+        "batch": { "status": "unsupported", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "统一在线价",
+            "when": { "input_tokens": [0, 1048577], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 8.0, "output": 28.0, "reasoning": 28.0,
+            "cache_hit_implicit": 2.0, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": 200, "tpm": 3000000, "max_concurrency": null, "dynamic_rule": null },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "pricing", "url": "https://docs.bigmodel.cn/", "checked_at": "2026-12-08" }],
+      "unverified": ["data_terms.training_use", "sla.availability"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "kimi-k3.1-pro@moonshot-official",
+      "model": "kimi-k3.1-pro",
+      "family": "kimi",
+      "vendor": "月之暗面（Kimi）",
+      "channel_id": "moonshot-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "月之暗面",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "A5: 1M 原生视觉长上下文 + 10% 缓存命中" },
+      "specs": {
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1048576,
+        "max_input_tokens": 1048576,
+        "max_output_tokens": 65536,
+        "max_reasoning_tokens": 65536,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "thinking": { "type": "disabled" } }, "temperature_default": 0.6, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "thinking": { "type": "enabled" } }, "temperature_default": 1.0, "temperature_supported": false, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "supported", "mode": "json_object" },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": true, "min_tokens": 1024 },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "multimodal_billing_note": "图片按分辨率折算输入 token",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "统一在线价",
+            "when": { "input_tokens": [0, 1048577], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 21.0, "output": 105.0, "reasoning": 105.0,
+            "cache_hit_implicit": 2.1, "cache_hit_explicit": 2.1, "cache_write_explicit": 21.0, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": 200, "tpm": 2000000, "max_concurrency": null, "dynamic_rule": "按充值等级分档" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "specs", "url": "https://platform.kimi.com/", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "MiniMax-M3@minimax-official",
+      "model": "MiniMax-M3",
+      "family": "minimax",
+      "vendor": "MiniMax",
+      "channel_id": "minimax-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "MiniMax",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": "MiniMax-M4" },
+      "tier": { "value": "均衡主力", "judged_at": "2026-12-08", "basis": "A6: 512K 上下文边界分段" },
+      "specs": {
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1000000,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 65536,
+        "max_reasoning_tokens": 65536,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "reasoning_split": false }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "reasoning_split": true }, "temperature_default": 1.0, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 1024 },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "≤512K 档 [0, 524288)",
+            "when": { "input_tokens": [0, 524288], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 2.1, "output": 8.4, "reasoning": 8.4,
+            "cache_hit_implicit": 0.42, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": ">512K 档 [524288, 1000001)",
+            "when": { "input_tokens": [524288, 1000001], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 4.2, "output": 16.8, "reasoning": 16.8,
+            "cache_hit_implicit": 0.84, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "M Plan / 按账户等级" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "pricing", "url": "https://platform.minimaxi.com/", "checked_at": "2026-12-08" }],
+      "unverified": ["quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "mimo-v2.6-pro@mimo-official",
+      "model": "mimo-v2.6-pro",
+      "family": "mimo",
+      "vendor": "小米（MiMo）",
+      "channel_id": "mimo-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "小米",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "B1: 极低缓存命中 0.025 + Batch 50%" },
+      "specs": {
+        "input_modalities": ["text", "image", "video", "audio"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 262144,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 65536,
+        "max_reasoning_tokens": 65536,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "thinking": { "type": "disabled" } }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "thinking": { "type": "enabled" } }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 1024 },
+        "batch": { "status": "supported", "max_context_tokens": 262144 }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "在线常规",
+            "when": { "input_tokens": [0, 262145], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 3.0, "output": 6.0, "reasoning": 6.0,
+            "cache_hit_implicit": 0.025, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": "Batch 半价",
+            "when": { "input_tokens": [0, 262145], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "batch" },
+            "input": 1.5, "output": 3.0, "reasoning": 3.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "待 Phase 2 核对" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "pricing", "url": "https://platform.xiaomimimo.com/", "checked_at": "2026-12-08" }],
+      "unverified": ["quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "step-3.7-flash@stepfun-official",
+      "model": "step-3.7-flash",
+      "family": "stepfun",
+      "vendor": "阶跃星辰（StepFun）",
+      "channel_id": "stepfun-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "阶跃星辰",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "低价高速", "judged_at": "2026-12-08", "basis": "B2: 三档推理强度 low/medium/high" },
+      "specs": {
+        "input_modalities": ["text", "image", "video"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 262144,
+        "max_input_tokens": 262144,
+        "max_output_tokens": 32768,
+        "max_reasoning_tokens": 32768,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "medium",
+        "levels": {
+          "low": { "extra_body": { "reasoning_effort": "low" }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "medium": { "extra_body": { "reasoning_effort": "medium" }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "high": { "extra_body": { "reasoning_effort": "high" }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 1024 },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "统一在线价",
+            "when": { "input_tokens": [0, 262145], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 1.0, "output": 4.0, "reasoning": 4.0,
+            "cache_hit_implicit": 0.2, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "待核对" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "specs", "url": "https://platform.stepfun.com/", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing", "quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "LongCat-2.5@longcat-official",
+      "model": "LongCat-2.5",
+      "family": "longcat",
+      "vendor": "美团（LongCat）",
+      "channel_id": "longcat-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "美团",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "B3: 缺失缓存单价回退普通输入价验证" },
+      "specs": {
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1000000,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 65536,
+        "max_reasoning_tokens": 65536,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "enable_thinking": false }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "enable_thinking": true }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": false, "explicit": false, "min_tokens": null },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "统一在线价（无缓存价）",
+            "when": { "input_tokens": [0, 1000001], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 4.0, "output": 16.0, "reasoning": 16.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "待核对" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "specs", "url": "https://longcat.chat/", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing", "quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "Ring-2.5@ant-ling-official",
+      "model": "Ring-2.5",
+      "family": "ant-ling",
+      "vendor": "蚂蚁集团（百灵）",
+      "channel_id": "ant-ling-official",
+      "hosting_mode": "first_party",
+      "inference_provider": "蚂蚁集团",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "B4: 思考单价与回答输出单价不同 + thinking=on/off 分档" },
+      "specs": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 131072,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768,
+        "max_reasoning_tokens": 32768,
+        "max_tokens_includes_reasoning": false
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "thinking": false }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "thinking": true }, "temperature_default": 0.6, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": false, "explicit": false, "min_tokens": null },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "非思考模式",
+            "when": { "input_tokens": [0, 131073], "output_tokens": [0, null], "thinking": "off", "time_window": "all", "service_tier": "standard" },
+            "input": 2.0, "output": 6.0, "reasoning": null,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": "思考模式（独立思考单价）",
+            "when": { "input_tokens": [0, 131073], "output_tokens": [0, null], "thinking": "on", "time_window": "all", "service_tier": "standard" },
+            "input": 2.0, "output": 8.0, "reasoning": 12.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "待核对" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "specs", "url": "https://www.tbox.cn/", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing", "quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "hy4@tencent-tokenhub",
+      "model": "hy4",
+      "family": "hunyuan",
+      "vendor": "腾讯云（混元）",
+      "channel_id": "tencent-tokenhub",
+      "hosting_mode": "first_party",
+      "inference_provider": "腾讯云",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "C1: 刊例价未查全时触发 incomplete 估算状态" },
+      "specs": {
+        "input_modalities": ["text", "image"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 1000000,
+        "max_input_tokens": 1000000,
+        "max_output_tokens": 32768,
+        "max_reasoning_tokens": 32768,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "enable_enhancement": false }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "enable_enhancement": true }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 1024 },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "unverified",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "标准刊例（未查清，触发估算不完整）",
+            "when": { "input_tokens": [0, 1000001], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": null, "output": null, "reasoning": null,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "待核对" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "specs", "url": "https://cloud.tencent.com/document/product/1729/97731", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing", "quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "ernie-5.5-flash@baidu-qianfan-beijing",
+      "model": "ernie-5.5-flash",
+      "family": "ernie",
+      "vendor": "百度智能云（文心）",
+      "channel_id": "baidu-qianfan-beijing",
+      "hosting_mode": "first_party",
+      "inference_provider": "百度智能云",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "base_url_override": "https://qianfan.baidubce.com/v2/chat/completions",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "低价高速", "judged_at": "2026-12-08", "basis": "C2: 08:00-22:00 峰谷时段 + base_url_override" },
+      "specs": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 131072,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384,
+        "max_reasoning_tokens": 16384,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "off",
+        "levels": {
+          "off": { "extra_body": { "enable_thinking": false }, "temperature_default": 0.8, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "enable_thinking": true }, "temperature_default": 0.8, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "supported", "mode": "json_schema" },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": true, "explicit": false, "min_tokens": 1024 },
+        "batch": { "status": "supported", "max_context_tokens": 131072 }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "time_windows": {
+          "peak": { "tz": "Asia/Shanghai", "weekdays": [1, 2, 3, 4, 5, 6, 7], "exclude_cn_holidays": false, "ranges": ["08:00-22:00"] },
+          "offpeak": { "tz": "Asia/Shanghai", "weekdays": [1, 2, 3, 4, 5, 6, 7], "exclude_cn_holidays": false, "ranges": ["22:00-08:00"] }
+        },
+        "tiers": [
+          {
+            "label": "高峰 08:00-22:00",
+            "when": { "input_tokens": [0, 131073], "output_tokens": [0, null], "thinking": "any", "time_window": "peak", "service_tier": "standard" },
+            "input": 2.0, "output": 8.0, "reasoning": 8.0,
+            "cache_hit_implicit": 0.2, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": "空闲 22:00-08:00",
+            "when": { "input_tokens": [0, 131073], "output_tokens": [0, null], "thinking": "any", "time_window": "offpeak", "service_tier": "standard" },
+            "input": 1.0, "output": 4.0, "reasoning": 4.0,
+            "cache_hit_implicit": 0.1, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": 1000, "tpm": 1000000, "max_concurrency": null, "dynamic_rule": null },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "pricing", "url": "https://cloud.baidu.com/doc/WENXINWORKSHOP/s/hlrk4akp7", "checked_at": "2026-12-08" }],
+      "unverified": ["reference_latency.output_tps"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "spark-4.0-ultra@xfyun-spark",
+      "model": "4.0Ultra",
+      "family": "spark",
+      "vendor": "科大讯飞（星火）",
+      "channel_id": "xfyun-spark",
+      "hosting_mode": "first_party",
+      "inference_provider": "科大讯飞",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "均衡主力", "judged_at": "2026-12-08", "basis": "D1: 超额累进 marginal 计费样本（按 input_tokens 分段）" },
+      "specs": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 131072,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 8192,
+        "max_reasoning_tokens": null,
+        "max_tokens_includes_reasoning": null
+      },
+      "reasoning": {
+        "mode": "none",
+        "default_level": "off",
+        "levels": {
+          "off": { "extra_body": null, "temperature_default": 0.5, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": false, "explicit": false, "min_tokens": null },
+        "batch": { "status": "unsupported", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "marginal",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "第1段 [0, 32K)",
+            "when": { "input_tokens": [0, 32768], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 2.0, "output": 6.0, "reasoning": null,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": "第2段 [32K, 128K]",
+            "when": { "input_tokens": [32768, 131073], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 5.0, "output": 10.0, "reasoning": null,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": 50, "dynamic_rule": null },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本（验证 marginal 累进分支）" }],
+      "sources": [{ "field": "specs", "url": "https://www.xfyun.cn/doc/spark/Web.html", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing", "quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "SenseNova-U1.5@sensetime-nova",
+      "model": "SenseNova-U1.5",
+      "family": "sensenova",
+      "vendor": "商汤科技（日日新）",
+      "channel_id": "sensetime-nova",
+      "hosting_mode": "first_party",
+      "inference_provider": "商汤科技",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "均衡主力", "judged_at": "2026-12-08", "basis": "D2: 多模态计费提示警告验证" },
+      "specs": {
+        "input_modalities": ["text", "image", "video"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 131072,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 16384,
+        "max_reasoning_tokens": 16384,
+        "max_tokens_includes_reasoning": true
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "off",
+        "levels": {
+          "off": { "extra_body": { "thinking": false }, "temperature_default": 0.8, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "thinking": true }, "temperature_default": 0.6, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": false, "explicit": false, "min_tokens": null },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "input_tokens",
+        "billing_rule": "whole_request",
+        "multimodal_billing_note": "图片与视频按像素分辨率折算为视觉 token 计费",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "统一在线价",
+            "when": { "input_tokens": [0, 131073], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 3.0, "output": 9.0, "reasoning": 9.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": null, "tpm": null, "max_concurrency": null, "dynamic_rule": "待核对" },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本" }],
+      "sources": [{ "field": "specs", "url": "https://platform.sensenova.cn/doc", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing", "quota_default"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    },
+    {
+      "schema_version": "2.0",
+      "id": "openPangu-2.1-Pro@huawei-modelarts",
+      "model": "openPangu-2.1-Pro",
+      "family": "pangu",
+      "vendor": "华为云（盘古）",
+      "channel_id": "huawei-modelarts",
+      "hosting_mode": "cloud_hosted",
+      "inference_provider": "华为云",
+      "version_snapshot": null,
+      "filing_ref": "other-sample-filing",
+      "base_url_override": "https://api.modelarts-maas.com/cn-north-4/v1",
+      "release_status": { "status": "ga", "deprecation_date": null, "successor": null },
+      "tier": { "value": "能力靠前", "judged_at": "2026-12-08", "basis": "D3: tier_basis=total_tokens + marginal + base_url_override" },
+      "specs": {
+        "input_modalities": ["text"],
+        "output_modalities": ["text"],
+        "context_window_tokens": 131072,
+        "max_input_tokens": 131072,
+        "max_output_tokens": 32768,
+        "max_reasoning_tokens": 32768,
+        "max_tokens_includes_reasoning": false
+      },
+      "reasoning": {
+        "mode": "hybrid",
+        "default_level": "on",
+        "levels": {
+          "off": { "extra_body": { "chat_template_kwargs": { "thinking": false } }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null },
+          "on": { "extra_body": { "chat_template_kwargs": { "thinking": true } }, "temperature_default": 0.7, "temperature_supported": true, "budget_param": null }
+        }
+      },
+      "interfaces": {
+        "strict_json": { "status": "unverified", "mode": null },
+        "tool_calling": { "status": "supported" },
+        "prompt_cache": { "implicit": false, "explicit": false, "min_tokens": null },
+        "batch": { "status": "unverified", "max_context_tokens": null }
+      },
+      "pricing": {
+        "currency": "CNY",
+        "unit": "per_1m_tokens",
+        "basis": "list_price_mainland",
+        "tier_basis": "total_tokens",
+        "billing_rule": "marginal",
+        "time_windows": {},
+        "tiers": [
+          {
+            "label": "总长 [0, 32K)",
+            "when": { "input_tokens": [0, 32768], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 2.0, "output": 8.0, "reasoning": 8.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          },
+          {
+            "label": "总长 [32K, 128K]",
+            "when": { "input_tokens": [32768, 131073], "output_tokens": [0, null], "thinking": "any", "time_window": "all", "service_tier": "standard" },
+            "input": 4.0, "output": 16.0, "reasoning": 16.0,
+            "cache_hit_implicit": null, "cache_hit_explicit": null, "cache_write_explicit": null, "cache_storage_per_hour": null
+          }
+        ]
+      },
+      "quota_default": { "rpm": 600, "tpm": 1000000, "max_concurrency": null, "dynamic_rule": null },
+      "reference_latency": { "output_tps": null, "ttft_ms": null },
+      "team_experience": [],
+      "changelog": [{ "date": "2026-12-08", "type": "init", "summary": "Phase 0 试填验证样本（验证 total_tokens 累进计费）" }],
+      "sources": [{ "field": "specs", "url": "https://support.huaweicloud.com/usermanual-maas-modelarts/", "checked_at": "2026-12-08" }],
+      "unverified": ["pricing"],
+      "checked_by": "Phase 0 试填样本",
+      "checked_at": "2026-12-08"
+    }
+  ]
+}

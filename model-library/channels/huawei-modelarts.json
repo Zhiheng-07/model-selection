@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "huawei-modelarts",
+  "channel_name": "华为云盘古（ModelArts Studio）",
+  "operator": "华为云",
+  "region": "西南-贵阳一（cn-southwest-2）",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": null,
+  "workspace_base_url_template": null,
+  "api_key_env": "HUAWEI_MAAS_API_KEY",
+  "region_restrictions": "须在西南-贵阳一等指定区域 ModelArts Studio 控制台开通预置服务并获取专属 Endpoint 作为 base_url",
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "须华为云实名账号并在 ModelArts Studio 开通预置模型推理服务",
+    "free_quota_note": null,
+    "special_enablement": "接入时须在控制台查看具体预置服务的专属 Endpoint URL 填入 configs.jsonl base_url"
+  },
+  "default_data_terms": {
+    "training_use": "no",
+    "training_use_detail": "华为云 ModelArts Studio 企业级云服务原则承诺不使用客户 API 输入数据公开训练基础模型",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "继承华为云 ModelArts MaaS 企业级云服务 SLA 体系（具体百分比依专属服务等级协议）"
+  },
+  "watch_urls": [
+    {
+      "name": "华为云 ModelArts Studio",
+      "url": "https://www.huaweicloud.com/product/modelarts.html",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)openPangu.*?(?:\\d+\\.\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "region_restrictions,default_data_terms,default_sla",
+      "url": "https://www.huaweicloud.com/product/modelarts.html",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08"
+}

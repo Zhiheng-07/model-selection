@@ -1,0 +1,2190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>国内大模型 API 候选库 · 费用与合规比价终端</title>
+<style>
+  :root {
+    --bg: #FFFFFF;
+    --rail-bg: #F6F5F1;
+    --subtle-bg: #FAF9F6;
+    --input-bg: #FFFFFF;
+    --ink: #141413;
+    --ink-soft: #4A4A45;
+    --muted: #787771;
+    --rule: #E7E5DF;
+    --rule-strong: #CECCC3;
+    --ok: #0F766E;
+    --ok-soft: rgba(15, 118, 110, 0.08);
+    --warn: #B45309;
+    --warn-soft: rgba(180, 83, 9, 0.09);
+    --stop: #B91C1C;
+    --stop-soft: rgba(185, 28, 28, 0.08);
+    --accent-ring: rgba(20, 20, 19, 0.12);
+    --panel-shadow: 0 2px 10px rgba(20, 20, 19, 0.045);
+    --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%23787771' d='M2.5 4.5 6 8l3.5-3.5-.7-.7L6 6.6 3.2 3.8z'/%3E%3C/svg%3E");
+  }
+  :root[data-theme="dark"] {
+    --bg: #0E0E0F;
+    --rail-bg: #141416;
+    --subtle-bg: #18181B;
+    --input-bg: #101012;
+    --ink: #F2F2EF;
+    --ink-soft: #C6C5BE;
+    --muted: #84837D;
+    --rule: #242428;
+    --rule-strong: #36363C;
+    --ok: #2DD4BF;
+    --ok-soft: rgba(45, 212, 191, 0.11);
+    --warn: #F59E0B;
+    --warn-soft: rgba(245, 158, 11, 0.12);
+    --stop: #F87171;
+    --stop-soft: rgba(248, 113, 113, 0.12);
+    --accent-ring: rgba(242, 242, 239, 0.14);
+    --panel-shadow: 0 2px 14px rgba(0, 0, 0, 0.32);
+    --chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath fill='%2384837D' d='M2.5 4.5 6 8l3.5-3.5-.7-.7L6 6.6 3.2 3.8z'/%3E%3C/svg%3E");
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "SF Pro Display", "SF Pro Text", -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    font-size: 13.5px;
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+  }
+  code, pre, .mono {
+    font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    font-size: 11.5px;
+  }
+  .num { font-variant-numeric: tabular-nums; }
+
+  /* Architectural Top Bar */
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 30;
+    height: 52px;
+    background: var(--bg);
+    border-bottom: 1px solid var(--rule);
+    padding: 0 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+  }
+  .brand { display: flex; align-items: baseline; gap: 14px; min-width: 0; }
+  .brand h1 {
+    margin: 0;
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.02em;
+    white-space: nowrap;
+  }
+  .brand-sep { width: 1px; height: 12px; background: var(--rule-strong); align-self: center; }
+  .brand .sub { font-size: 12px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .top-actions { display: flex; align-items: center; gap: 18px; flex-shrink: 0; }
+  .nav-tabs { display: flex; align-items: center; gap: 14px; height: 52px; }
+  .nav-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    height: 100%;
+    padding: 0 2px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.14s, border-color 0.14s;
+  }
+  .nav-tab:hover { color: var(--ink); }
+  .nav-tab.active { color: var(--ink); font-weight: 600; border-bottom-color: var(--ink); }
+  .txt-btn {
+    background: none;
+    border: 1px solid transparent;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 12px;
+    color: var(--muted);
+    cursor: pointer;
+    transition: color 0.14s, border-color 0.14s;
+  }
+  .txt-btn:hover, .txt-btn.active { color: var(--ink); border-color: var(--rule-strong); }
+
+  /* Two-Column Split Shell */
+  .shell {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    min-height: calc(100vh - 52px);
+  }
+  @media (max-width: 980px) {
+    .shell { grid-template-columns: 1fr; }
+  }
+
+  /* Left Sticky Workbench Rail */
+  .rail {
+    background: var(--rail-bg);
+    border-right: 1px solid var(--rule);
+    padding: 22px 20px 32px;
+    position: sticky;
+    top: 52px;
+    height: calc(100vh - 52px);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+  @media (max-width: 980px) {
+    .rail { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--rule); }
+  }
+  .rail-sec-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 11px;
+    font-weight: 650;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .preset-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 6px;
+  }
+  .preset-pill {
+    border: 1px solid var(--rule-strong);
+    background: var(--input-bg);
+    color: var(--ink-soft);
+    border-radius: 6px;
+    padding: 8px 10px;
+    cursor: pointer;
+    text-align: left;
+    transition: border-color 0.14s, color 0.14s;
+  }
+  .preset-pill:hover { border-color: var(--ink); color: var(--ink); }
+  .preset-pill.active {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+  }
+  .preset-pill .p-name { display: block; font-size: 12.5px; font-weight: 600; }
+  .preset-pill .p-sub { display: block; font-size: 10.5px; opacity: 0.72; margin-top: 2px; }
+
+  .rail-stack { display: flex; flex-direction: column; gap: 13px; }
+  .field-lbl {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    color: var(--ink-soft);
+    font-weight: 500;
+    margin-bottom: 5px;
+  }
+  .field-lbl-l { display: inline-flex; align-items: center; }
+  .field-lbl-r { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+  .input-box { position: relative; display: flex; align-items: center; }
+  .ctrl {
+    width: 100%;
+    height: 34px;
+    padding: 0 10px;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    background: var(--input-bg);
+    color: var(--ink);
+    font-size: 13px;
+    font-variant-numeric: tabular-nums;
+    outline: none;
+    transition: border-color 0.14s, box-shadow 0.14s;
+  }
+  select.ctrl {
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: var(--chev);
+    background-repeat: no-repeat;
+    background-position: right 10px center;
+    padding-right: 28px;
+    cursor: pointer;
+  }
+  .ctrl:focus { border-color: var(--ink); box-shadow: 0 0 0 3px var(--accent-ring); }
+  .has-unit .ctrl { padding-right: 46px; }
+  .input-unit {
+    position: absolute;
+    right: 10px;
+    font-size: 11px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+
+  /* Segmented Switch for Thinking Mode */
+  .seg-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: 1px solid var(--rule-strong);
+    border-radius: 6px;
+    background: var(--input-bg);
+    padding: 2px;
+    gap: 2px;
+  }
+  .seg-opt {
+    border: none;
+    background: transparent;
+    color: var(--muted);
+    height: 28px;
+    border-radius: 4px;
+    font-size: 12.5px;
+    font-weight: 500;
+    cursor: pointer;
+  }
+  .seg-opt.active { background: var(--ink); color: var(--bg); font-weight: 600; }
+
+  .adv-box {
+    border-top: 1px solid var(--rule);
+    padding-top: 14px;
+  }
+  .adv-box summary {
+    list-style: none;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--ink-soft);
+    user-select: none;
+  }
+  .adv-box summary::-webkit-details-marker { display: none; }
+  .adv-summary-line { font-size: 11px; color: var(--muted); margin-top: 4px; }
+  .rail-foot {
+    margin-top: auto;
+    padding-top: 14px;
+    border-top: 1px solid var(--rule);
+    font-size: 11px;
+    color: var(--muted);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  /* Right Main Comparison Stage */
+  .stage {
+    padding: 26px 36px 72px;
+    min-width: 0;
+  }
+  @media (max-width: 980px) { .stage { padding: 20px 18px 56px; } }
+
+  .guide-strip {
+    display: none;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    background: var(--subtle-bg);
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 10px 14px;
+    margin-bottom: 20px;
+    font-size: 12.5px;
+    color: var(--ink-soft);
+  }
+  .guide-strip.open { display: flex; flex-wrap: wrap; }
+  .guide-items { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+  .guide-num { font-family: "SF Mono", monospace; font-size: 11px; color: var(--muted); margin-right: 4px; }
+
+  /* Editorial Hero Overview Panel — Commanding Top Information Group */
+  .kpi-head {
+    padding: 24px 28px 18px;
+    margin-bottom: 28px;
+    background: var(--rail-bg);
+    border: 1px solid var(--rule-strong);
+    border-radius: 12px;
+    box-shadow: var(--panel-shadow);
+  }
+  .kpi-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px 32px;
+  }
+  .kpi-title {
+    flex: 1 1 360px;
+    min-width: 0;
+  }
+  .kpi-eyebrow {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+  .kpi-badge {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 7px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    color: var(--ink-soft);
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0;
+  }
+  .kpi-title h2 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -0.025em;
+    line-height: 1.2;
+    color: var(--ink);
+  }
+  .kpi-desc {
+    margin: 8px 0 0;
+    font-size: 13.5px;
+    line-height: 1.55;
+    color: var(--ink-soft);
+    max-width: 580px;
+  }
+  .kpi-metrics {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+    flex-shrink: 0;
+    gap: 14px 0;
+    padding-top: 2px;
+  }
+  .kpi-item {
+    text-align: right;
+    padding-left: 26px;
+    margin-left: 26px;
+    border-left: 1px solid var(--rule);
+  }
+  .kpi-item:first-child { padding-left: 0; margin-left: 0; border-left: none; }
+  .kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 500; }
+  .kpi-val {
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -0.03em;
+    font-variant-numeric: tabular-nums;
+    margin-top: 4px;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .kpi-sub {
+    margin-top: 5px;
+    font-size: 11.5px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+  .kpi-foot {
+    margin-top: 18px;
+    padding-top: 12px;
+    border-top: 1px solid var(--rule);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px 16px;
+  }
+  .param-pills {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
+  }
+  .param-pill {
+    display: inline-flex;
+    align-items: center;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--bg);
+    border: 1px solid var(--rule);
+    font-size: 11.5px;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+  }
+  .kpi-hint {
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+
+  /* Unified Filter System: Anchored Tab Bar + Single-Row Filter Toolbar */
+  .flt-strip {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 4px;
+  }
+  .tier-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 10px 16px;
+    border-bottom: 1px solid var(--rule);
+  }
+  .tier-tabs {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+  .tier-tab {
+    background: none;
+    border: none;
+    border-bottom: 2px solid transparent;
+    margin-bottom: -1px;
+    padding: 8px 0 10px;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .tier-tab:hover { color: var(--ink); }
+  .tier-tab.active { color: var(--ink); font-weight: 650; border-bottom-color: var(--ink); }
+  .tier-tools {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding-bottom: 7px;
+  }
+  .search-box {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+  }
+  .search-box svg {
+    position: absolute;
+    left: 9px;
+    color: var(--muted);
+    pointer-events: none;
+  }
+  .flt-search {
+    width: 240px;
+    height: 30px;
+    padding: 0 10px 0 28px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--subtle-bg);
+    color: var(--ink);
+    font-size: 12px;
+    outline: none;
+    transition: border-color 0.12s, background-color 0.12s;
+  }
+  .flt-search:hover { border-color: var(--rule-strong); }
+  .flt-search:focus { border-color: var(--ink); background: var(--bg); }
+  .reset-flt-btn {
+    display: none;
+    align-items: center;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: transparent;
+    color: var(--muted);
+    font-size: 12px;
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .reset-flt-btn:hover { border-color: var(--ink); color: var(--ink); }
+
+  .flt-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 12px 0 14px;
+  }
+  .flt-sep {
+    width: 1px;
+    height: 16px;
+    background: var(--rule-strong);
+    margin: 0 2px;
+    flex-shrink: 0;
+  }
+  .flt-sel {
+    height: 30px;
+    padding: 0 24px 0 10px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background-color: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12px;
+    appearance: none;
+    -webkit-appearance: none;
+    background-image: var(--chev);
+    background-repeat: no-repeat;
+    background-position: right 7px center;
+    cursor: pointer;
+    outline: none;
+  }
+  .flt-sel:hover { border-color: var(--rule-strong); color: var(--ink); }
+  .flt-sel:focus { border-color: var(--ink); }
+  .chip-chk {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    height: 30px;
+    padding: 0 10px;
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+  .chip-chk:hover { border-color: var(--rule-strong); color: var(--ink); }
+  .chip-chk input { position: absolute; opacity: 0; width: 1px; height: 1px; pointer-events: none; }
+  .chip-chk:has(input:checked) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+    font-weight: 550;
+  }
+  .chip-chk:has(input:checked) .help-icon { border-color: rgba(255,255,255,0.45); color: var(--bg); }
+
+  /* Financial-Grade 5-Column Ledger Table */
+  .tbl-wrap { overflow-x: auto; }
+  table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  th {
+    padding: 12px 12px;
+    border-bottom: 1px solid var(--rule-strong);
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    color: var(--muted);
+    text-align: left;
+    white-space: nowrap;
+  }
+  th.r, td.r { text-align: right; }
+  td {
+    padding: 18px 12px;
+    border-bottom: 1px solid var(--rule);
+    vertical-align: top;
+    font-size: 13px;
+  }
+  .model-link {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--ink);
+    font-size: 15px;
+    font-weight: 650;
+    letter-spacing: -0.015em;
+    cursor: pointer;
+    text-align: left;
+  }
+  .model-link:hover { text-decoration: underline; }
+  .tier-tag {
+    display: inline-block;
+    margin-left: 6px;
+    font-size: 11px;
+    color: var(--muted);
+    font-weight: 500;
+  }
+  .spec-line { font-size: 13px; font-weight: 500; color: var(--ink-soft); line-height: 1.45; }
+  .meta-line { font-size: 11.5px; color: var(--muted); margin-top: 5px; line-height: 1.45; }
+  .dot { width: 6px; height: 6px; border-radius: 50%; display: inline-block; vertical-align: middle; margin-right: 6px; }
+  .dot-ok { background: var(--ok); }
+  .dot-warn { background: var(--warn); }
+  .dot-stop { background: var(--stop); }
+  .sig-ok { color: var(--ok); font-weight: 550; }
+  .sig-warn { color: var(--warn); font-weight: 550; }
+  .sig-stop { color: var(--stop); font-weight: 550; }
+
+  .cost-hero {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--ink);
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    font-variant-numeric: tabular-nums;
+    cursor: pointer;
+  }
+  .cost-hero:hover { text-decoration: underline; }
+  .cost-1k { font-size: 12px; color: var(--ink-soft); font-weight: 500; margin-top: 3px; font-variant-numeric: tabular-nums; }
+  .bar-track {
+    width: 108px;
+    height: 2px;
+    background: var(--rule);
+    margin: 7px 0 5px auto;
+    overflow: hidden;
+  }
+  .bar-fill { height: 100%; background: var(--ink); }
+  .rate-mono { font-size: 10.5px; color: var(--muted); margin-top: 5px; white-space: nowrap; }
+
+  .ref-pct { font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .row-actions {
+    margin-top: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 6px;
+    white-space: nowrap;
+  }
+  .act-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 26px;
+    padding: 0 9px;
+    border-radius: 5px;
+    border: 1px solid var(--rule-strong);
+    background: var(--bg);
+    color: var(--ink-soft);
+    font-size: 11.5px;
+    font-weight: 500;
+    line-height: 1;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background-color 0.12s, border-color 0.12s, color 0.12s;
+  }
+  .act-btn:hover {
+    border-color: var(--ink);
+    color: var(--ink);
+    background: var(--subtle-bg);
+  }
+  .act-btn.is-ref {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--bg);
+    font-weight: 600;
+  }
+  .act-btn.is-ref:hover { opacity: 0.88; }
+  .act-btn.act-detail {
+    background: var(--subtle-bg);
+    border-color: var(--rule);
+    color: var(--ink);
+  }
+  .act-btn.act-detail:hover {
+    background: var(--bg);
+    border-color: var(--ink);
+  }
+  .inline-act {
+    background: none;
+    border: none;
+    padding: 0;
+    color: var(--ink-soft);
+    font-size: 12px;
+    cursor: pointer;
+    text-decoration: none;
+  }
+  .inline-act:hover { color: var(--ink); text-decoration: underline; }
+
+  .warn-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    margin-left: 6px;
+    padding: 1px 6px;
+    border-radius: 3px;
+    border: 1px solid color-mix(in srgb, var(--warn) 35%, transparent);
+    background: color-mix(in srgb, var(--warn) 10%, transparent);
+    color: var(--warn);
+    font-size: 10.5px;
+    font-weight: 600;
+    line-height: 1.35;
+    cursor: help;
+    vertical-align: middle;
+  }
+  .warn-badge.stop {
+    border-color: color-mix(in srgb, var(--stop) 35%, transparent);
+    background: color-mix(in srgb, var(--stop) 10%, transparent);
+    color: var(--stop);
+  }
+  .warn-note { font-size: 11.5px; color: var(--warn); margin-top: 5px; line-height: 1.45; }
+  .bd-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px 14px;
+    margin-bottom: 8px;
+    padding-bottom: 8px;
+    border-bottom: 1px dashed var(--rule);
+    font-size: 11.5px;
+    color: var(--muted);
+  }
+  .bd-meta strong { color: var(--ink-soft); font-weight: 600; }
+  .breakdown-row td {
+    background: var(--subtle-bg);
+    padding: 14px 16px;
+    font-size: 12px;
+    color: var(--ink-soft);
+  }
+  .bd-grid { display: flex; flex-wrap: wrap; gap: 8px 24px; }
+
+  /* Cross-Channel Compare View */
+  .compare-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 16px;
+    border-bottom: 1px solid var(--rule);
+    margin-bottom: 20px;
+  }
+  .compare-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 14px;
+  }
+  .cmp-card {
+    border: 1px solid var(--rule);
+    border-radius: 6px;
+    padding: 16px 18px;
+    background: var(--subtle-bg);
+  }
+  .cmp-card h4 { margin: 0 0 10px; font-size: 14px; }
+  .cmp-kv { display: flex; justify-content: space-between; font-size: 12.5px; padding: 6px 0; border-bottom: 1px solid var(--rule); }
+  .cmp-kv:last-child { border-bottom: none; }
+
+  /* Help Icon & Floating Structured Tooltip */
+  .help-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    font-size: 9.5px;
+    font-weight: 700;
+    border: 1px solid var(--rule-strong);
+    color: var(--muted);
+    background: transparent;
+    cursor: help;
+    margin-left: 5px;
+    flex-shrink: 0;
+    vertical-align: middle;
+  }
+  .help-icon:hover, .help-icon:focus {
+    border-color: var(--ink);
+    color: var(--ink);
+    outline: none;
+  }
+  .g-tip {
+    position: fixed;
+    z-index: 9999;
+    max-width: 310px;
+    padding: 10px 13px;
+    border-radius: 7px;
+    font-size: 12px;
+    line-height: 1.55;
+    background: #141413;
+    color: #E7E5DF;
+    border: 1px solid #30302D;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.25);
+    pointer-events: none;
+    display: none;
+    white-space: pre-line;
+  }
+  .g-tip-title { font-weight: 650; font-size: 12.5px; color: #FFFFFF; margin-bottom: 4px; }
+
+  /* Slide-Over Editorial Inspector Drawer */
+  .drawer-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 19, 0.32);
+    backdrop-filter: blur(3px);
+    z-index: 50;
+    display: none;
+    justify-content: flex-end;
+  }
+  .drawer-backdrop.open { display: flex; }
+  .drawer {
+    width: min(620px, 100vw);
+    height: 100%;
+    overflow-y: auto;
+    background: var(--bg);
+    border-left: 1px solid var(--rule);
+    padding: 26px 28px 48px;
+  }
+  .drawer-kpis {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    border-top: 1px solid var(--rule);
+    border-bottom: 1px solid var(--rule);
+    margin: 16px 0;
+  }
+  @media (max-width: 560px) { .drawer-kpis { grid-template-columns: repeat(2, 1fr); } }
+  .dk-cell { padding: 11px 10px 11px 0; border-right: 1px solid var(--rule); padding-left: 12px; }
+  .dk-cell:first-child { padding-left: 0; }
+  .dk-cell:last-child { border-right: none; }
+  .dk-lbl { font-size: 11px; color: var(--muted); }
+  .dk-val { font-size: 13.5px; font-weight: 650; margin-top: 2px; font-variant-numeric: tabular-nums; }
+  .drawer-sec { margin-top: 20px; padding-top: 16px; border-top: 1px solid var(--rule); }
+  .drawer-sec h3 { margin: 0 0 10px; font-size: 13px; font-weight: 650; color: var(--ink); }
+  .kv-list { display: grid; grid-template-columns: 105px 1fr; gap: 8px 14px; font-size: 12.5px; }
+  .kv-list .k { color: var(--muted); }
+  pre.cfg-box {
+    background: var(--rail-bg);
+    border: 1px solid var(--rule);
+    padding: 12px 14px;
+    border-radius: 6px;
+    overflow-x: auto;
+    white-space: pre-wrap;
+    word-break: break-all;
+  }
+  .primary-btn {
+    border: 1px solid var(--ink);
+    background: var(--ink);
+    color: var(--bg);
+    padding: 6px 13px;
+    border-radius: 6px;
+    font-size: 12.5px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .primary-btn:hover { opacity: 0.88; }
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand">
+    <h1>国内大模型 API 候选库</h1>
+    <span class="brand-sep"></span>
+    <span class="sub" id="meta-line">加载中...</span>
+  </div>
+  <div class="top-actions">
+    <nav class="nav-tabs">
+      <button class="nav-tab active" id="view-table-btn" onclick="setView('table')">比价表</button>
+      <button class="nav-tab" id="view-compare-btn" onclick="setView('compare')">跨渠道对比</button>
+    </nav>
+    <button class="txt-btn" id="guide-toggle-btn" onclick="toggleGuide()">? 使用说明</button>
+    <button class="txt-btn" id="theme-btn" onclick="toggleTheme()">深色模式</button>
+  </div>
+</header>
+
+<div class="shell">
+  <aside class="rail">
+    <section>
+      <div class="rail-sec-head">
+        <span style="display:inline-flex;align-items:center">常见业务场景<span class="help-icon" tabindex="0" data-tip-title="什么是业务场景预设？" data-tip="不同 AI 功能的文本长度、缓存复用率、是否需要深度思考与是否允许异步排队差异很大，直接决定单次调用成本。&#10;点选最接近你业务的场景，系统会自动填入一套典型参数作为起点，之后仍可在下方自由调整。">?</span></span>
+      </div>
+      <div class="preset-grid">
+        <button class="preset-pill" data-preset="route" onclick="applyPreset('route')" data-tip-title="分类 / 路由（高频轻量任务）" data-tip="典型用法：客服工单自动分发、用户输入意图识别、情绪或合规打标签。&#10;默认参数：输入 5,000 tok / 输出 100 tok / 缓存 80% / 思考关闭（固定提示词复用极高、回答极短）。">
+          <span class="p-name">分类 / 路由</span>
+          <span class="p-sub">意图识别 · 工单分流</span>
+        </button>
+        <button class="preset-pill active" data-preset="summary" onclick="applyPreset('summary')" data-tip-title="长文摘要（中长文本阅读理解）" data-tip="典型用法：研报/论文总结、会议纪要提炼、合同与财报关键字段抽取。&#10;默认参数：输入 10,000 tok（约 6,500 汉字）/ 输出 800 tok / 缓存 45% / 思考关闭。">
+          <span class="p-name">长文摘要</span>
+          <span class="p-sub">文档总结 · 合同抽取</span>
+        </button>
+        <button class="preset-pill" data-preset="reason" onclick="applyPreset('reason')" data-tip-title="复杂推理（开启深度思考）" data-tip="典型用法：复杂代码架构设计、多步数学/财税推理、深度策略分析。&#10;默认参数：输入 8,000 tok / 输出 1,500 tok / 思考开启（思维链按回答 ×3 估算，成本显著高于非思考）。">
+          <span class="p-name">复杂推理</span>
+          <span class="p-sub">代码方案 · 逻辑分析</span>
+        </button>
+        <button class="preset-pill" data-preset="batch" onclick="applyPreset('batch')" data-tip-title="离线批处理（非实时半价跑数）" data-tip="典型用法：历史数据批量清洗、离线商品文案生成、次日晨报汇总。&#10;默认参数：输入 10,000 tok / 输出 500 tok / Batch 批处理与闲时通道（通常 24 小时内异步返回，约 5 折）。">
+          <span class="p-name">离线批处理</span>
+          <span class="p-sub">夜间跑数 · 批量清洗</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="rail-stack">
+      <div class="rail-sec-head" style="margin-bottom:0">
+        <span>用量与推理参数</span>
+      </div>
+
+      <div>
+        <div class="field-lbl">
+          <span class="field-lbl-l">输入长度<span class="help-icon" tabindex="0" data-tip-title="输入长度（Token）" data-tip="每次请求发给模型的全部内容（系统提示词 + 历史对话 + 文档正文）。&#10;中文经验：10,000 Token 约合 6,500 个汉字。">?</span></span>
+          <span class="field-lbl-r" id="inp-char-hint">约 6,500 汉字</span>
+        </div>
+        <div class="input-box has-unit">
+          <input id="inp-tokens" class="ctrl" type="number" min="0" value="10000">
+          <span class="input-unit">Token</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="field-lbl">
+          <span class="field-lbl-l">回答输出<span class="help-icon" tabindex="0" data-tip-title="回答输出长度（不含思考）" data-tip="希望模型最终输出的正式回答长度。&#10;分类标签约 20–100 Token；摘要抽取约 500–1,000 Token。">?</span></span>
+          <span class="field-lbl-r" id="out-char-hint">约 520 汉字</span>
+        </div>
+        <div class="input-box has-unit">
+          <input id="out-tokens" class="ctrl" type="number" min="0" value="800">
+          <span class="input-unit">Token</span>
+        </div>
+      </div>
+
+      <div>
+        <div class="field-lbl">
+          <span class="field-lbl-l">深度思考<span class="help-icon" tabindex="0" data-tip-title="深度思考模式" data-tip="开启后模型内部先推理（思维链）再回答，思考字数按输出或思考单价计费。&#10;标注「仅思考」的模型不可关闭。">?</span></span>
+          <span class="field-lbl-r" id="thinking-hint">分类/抽取建议关闭</span>
+        </div>
+        <div class="seg-switch">
+          <button type="button" class="seg-opt active" id="thk-btn-off" onclick="setThinking('off')">关闭</button>
+          <button type="button" class="seg-opt" id="thk-btn-on" onclick="setThinking('on')">开启</button>
+        </div>
+        <select id="thinking-mode" style="display:none">
+          <option value="off">off</option>
+          <option value="on">on</option>
+        </select>
+      </div>
+
+      <div id="reas-mode-wrap" style="display:none">
+        <div class="field-lbl">
+          <span class="field-lbl-l">思考量估算方式<span class="help-icon" tabindex="0" data-tip-title="思考长度估算方式" data-tip="• 按回答倍率（×3）：未实测具体思考长度时粗估；&#10;• 直接填 Token：已知实测平均思考字数时使用。">?</span></span>
+        </div>
+        <select id="reas-mode" class="ctrl">
+          <option value="abs">直接填思考 Token 数</option>
+          <option value="mult">按回答长度倍率估算</option>
+        </select>
+      </div>
+
+      <div id="reas-val-wrap" style="display:none">
+        <div class="field-lbl">
+          <span class="field-lbl-l" id="reas-val-label">思考 Token 数<span class="help-icon" tabindex="0" data-tip-title="思考长度 / 倍率" data-tip="开启思考后，思维链通常使总耗时与输出费增加 2～4 倍。">?</span></span>
+          <span class="field-lbl-r" id="reas-char-hint"></span>
+        </div>
+        <input id="reas-val" class="ctrl" type="number" min="0" step="100" value="0">
+      </div>
+
+      <div>
+        <div class="field-lbl">
+          <span class="field-lbl-l">参照价格线模型<span class="help-icon" tabindex="0" data-tip-title="参照价格线（100% / 150%）" data-tip="选一款质量够用的标尺模型（费用记作 100%）：&#10;≤100% 预算内 · 100%–150% 价格临界 · >150% 超参照线。&#10;也可直接在右侧列表点「设为参照」。">?</span></span>
+        </div>
+        <select id="ref-select" class="ctrl">
+          <option value="">不设参照（可在右表点击设定）</option>
+        </select>
+      </div>
+    </section>
+
+    <details class="adv-box" id="adv-details">
+      <summary>
+        <span style="display:inline-flex;align-items:center">高级计费参数<span class="help-icon" tabindex="0" data-tip-title="高级计费参数" data-tip="调整前缀缓存命中率、隐式/显式缓存模式、峰谷时段与 Batch（离线批处理）服务档位，用于更精细的成本估算。">?</span></span>
+        <span style="font-weight:400;color:var(--muted)">展开 / 收起</span>
+      </summary>
+      <div class="adv-summary-line" id="adv-summary">缓存 45% (隐式) · 标准在线 · 保守按高峰</div>
+      <div class="rail-stack" style="margin-top:14px">
+        <div>
+          <div class="field-lbl">
+            <span class="field-lbl-l">缓存命中率<span class="help-icon" tabindex="0" data-tip-title="缓存命中率（%）" data-tip="固定前缀（如系统规则或重复长文档）再次调用时可享 10%～1% 折扣价；未命中部分仍按常规输入单价计费。">?</span></span>
+          </div>
+          <div class="input-box has-unit">
+            <input id="cache-rate" class="ctrl" type="number" min="0" max="100" step="5" value="45">
+            <span class="input-unit">%</span>
+          </div>
+        </div>
+        <div>
+          <div class="field-lbl">
+            <span class="field-lbl-l">缓存类型<span class="help-icon" tabindex="0" data-tip-title="缓存类型（隐式 vs 显式）" data-tip="• 隐式：自动生效免配置；&#10;• 显式：手动标记，部分平台按小时另收存储费。">?</span></span>
+          </div>
+          <select id="cache-mode" class="ctrl">
+            <option value="implicit">隐式缓存（自动生效）</option>
+            <option value="explicit">显式缓存（手动标记）</option>
+            <option value="none">不使用缓存</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-lbl">
+            <span class="field-lbl-l">调用时段<span class="help-icon" tabindex="0" data-tip-title="峰谷分时计价" data-tip="部分原厂（如 DeepSeek）区分工作日白天高峰与夜间/周末闲时（半价）。选未指定按高峰保守估。">?</span></span>
+          </div>
+          <select id="time-window" class="ctrl">
+            <option value="all">未指定（峰谷按高峰保守算）</option>
+            <option value="peak">高峰时段（工作日白天）</option>
+            <option value="offpeak">空闲时段（夜间 / 周末 / 节假日）</option>
+          </select>
+        </div>
+        <div>
+          <div class="field-lbl">
+            <span class="field-lbl-l">服务档位<span class="help-icon" tabindex="0" data-tip-title="服务档位" data-tip="• 标准在线：实时同步返回结果；&#10;• Batch（离线批处理）：提交任务包异步排队（通常 24 小时内完成），费用约 5 折；&#10;• 低优在线：利用闲置算力在线返回，延迟略高但约 5 折。">?</span></span>
+          </div>
+          <select id="service-tier" class="ctrl">
+            <option value="standard">标准在线（实时调用）</option>
+            <option value="batch">批量处理（离线异步半价）</option>
+            <option value="flex_low_priority">低优在线（闲置算力半价）</option>
+          </select>
+        </div>
+      </div>
+    </details>
+
+    <div class="rail-foot">
+      <span style="display:inline-flex;align-items:center">本地同源算费引擎<span class="help-icon" tabindex="0" data-tip-title="Python 与网页 JS 同源算费" data-tip="本页内置的 JS 算费引擎与后台 Python 评测脚本算法完全一致（17 项边界测试 100% 对齐），无需联网即可离线计算。">?</span></span>
+      <button class="inline-act" onclick="toggleGuide()">3 步指引</button>
+    </div>
+  </aside>
+
+  <main class="stage">
+    <div class="guide-strip" id="guide-bar">
+      <div class="guide-items">
+        <span><span class="guide-num">01</span>左栏点场景模板，或直接改输入/输出字数</span>
+        <span><span class="guide-num">02</span>下方按需勾选硬性条件（默认不做过严过滤）</span>
+        <span><span class="guide-num">03</span>点击任意行「设为参照」标出 100%/150% 价格线，点模型名看详情并复制配置</span>
+      </div>
+      <button class="inline-act" onclick="toggleGuide()">关闭</button>
+    </div>
+
+    <div id="table-panel">
+      <section class="kpi-head">
+        <div class="kpi-top">
+          <div class="kpi-title">
+            <div class="kpi-eyebrow">
+              <span>当前测算场景</span>
+              <span class="kpi-badge" id="stage-badge">预设场景</span>
+            </div>
+            <h2 id="stage-heading">长文摘要</h2>
+            <p class="kpi-desc" id="stage-desc">适用于研报总结、会议纪要提炼与合同字段抽取：单次读入较长文本（约 6,500 汉字），输出约 520 汉字结构化内容，并默认启用 45% 前缀缓存复用。</p>
+          </div>
+          <div class="kpi-metrics">
+            <div class="kpi-item">
+              <div class="kpi-lbl">最低单次估算</div>
+              <div class="kpi-val" id="kpi-min">-</div>
+              <div class="kpi-sub" id="kpi-min-model">-</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-lbl">千次调用区间</div>
+              <div class="kpi-val" id="kpi-range">-</div>
+              <div class="kpi-sub">当前筛选范围</div>
+            </div>
+            <div class="kpi-item">
+              <div class="kpi-lbl">当前纳入对比</div>
+              <div class="kpi-val" id="kpi-count">-</div>
+              <div class="kpi-sub">按单次费用升序</div>
+            </div>
+          </div>
+        </div>
+        <div class="kpi-foot">
+          <div class="param-pills" id="stage-param-tags"></div>
+          <span class="kpi-hint">点击金额展开费用拆解 · 点「详情」看备案与配置</span>
+        </div>
+      </section>
+
+      <section class="flt-strip">
+        <div class="tier-bar">
+          <div class="tier-tabs">
+            <button class="tier-tab active" data-tier="" onclick="setTierFilter('')">全部梯队</button>
+            <button class="tier-tab" data-tier="能力靠前" onclick="setTierFilter('能力靠前')">能力靠前</button>
+            <button class="tier-tab" data-tier="均衡主力" onclick="setTierFilter('均衡主力')">均衡主力</button>
+            <button class="tier-tab" data-tier="低价高速" onclick="setTierFilter('低价高速')">低价高速</button>
+            <span class="help-icon" tabindex="0" style="margin-bottom:2px;margin-left:-10px" data-tip-title="模型定位梯队说明" data-tip="• 能力靠前：复杂推理、长文综合与高难度任务首选；&#10;• 均衡主力：质量与成本均衡的日常业务主力；&#10;• 低价高速：高吞吐分类、抽取与意图路由场景。">?</span>
+            <select id="flt-tier" style="display:none">
+              <option value="">全部定位档</option>
+              <option value="能力靠前">能力靠前</option>
+              <option value="均衡主力">均衡主力</option>
+              <option value="低价高速">低价高速</option>
+            </select>
+          </div>
+          <div class="tier-tools">
+            <span class="search-box">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="flt-q" class="flt-search" type="text" placeholder="筛选模型 / 厂商 / 渠道...">
+            </span>
+            <button type="button" id="flt-reset-btn" class="reset-flt-btn" onclick="resetFilters()">重置筛选</button>
+          </div>
+        </div>
+        <div class="flt-toolbar">
+          <select id="flt-vendor" class="flt-sel"><option value="">全部厂商</option></select>
+          <select id="flt-channel" class="flt-sel"><option value="">全部渠道</option></select>
+          <span class="flt-sep" aria-hidden="true"></span>
+          <label class="chip-chk"><input type="checkbox" id="flt-img">需图片</label>
+          <label class="chip-chk"><input type="checkbox" id="flt-vid">需视频</label>
+          <label class="chip-chk"><input type="checkbox" id="flt-json">严格 JSON<span class="help-icon" tabindex="0" data-tip-title="严格 JSON Schema 约束" data-tip="要求模型严格遵循预设 JSON Schema 字段结构输出（不漏字段、不改字段名）；若仅需合法 JSON 语法无需勾选。">?</span></label>
+          <label class="chip-chk"><input type="checkbox" id="flt-no-train">不用于训练<span class="help-icon" tabindex="0" data-tip-title="明示不用于训练" data-tip="只保留服务协议中明确承诺「绝不将 API 调用数据用于模型训练」的条目。">?</span></label>
+          <label class="chip-chk"><input type="checkbox" id="flt-zdr">仅看支持 ZDR<span class="help-icon" tabindex="0" data-tip-title="ZDR 零数据保留（默认不筛选）" data-tip="ZDR（Zero Data Retention，零数据保留）：要求服务端在内存中处理完请求后即刻销毁、不留存日志。国内云平台多未书面承诺，仅合同强要求时勾选。">?</span></label>
+        </div>
+      </section>
+
+      <div class="tbl-wrap">
+        <table>
+          <colgroup>
+            <col style="width:24%">
+            <col style="width:24%">
+            <col style="width:19%">
+            <col style="width:17%">
+            <col style="width:16%">
+          </colgroup>
+          <thead>
+            <tr>
+              <th>模型与接入渠道<span class="help-icon" tabindex="0" data-tip-title="接入形态与渠道归属" data-tip="• 原厂自营：模型官方直接提供 API；&#10;• 云托管：云平台部署在自有算力，继承云平台隐私与 SLA；&#10;• 三方直供：仅代转发给第三方推理，不享云平台隐私与 SLA，需单独核对模型方协议。">?</span></th>
+              <th>规格、思考与能力<span class="help-icon" tabindex="0" data-tip-title="窗口长度、思考模式与接口能力" data-tip="• 上下文 / 输出：单次最大输入长度（1M 约 65 万汉字）与单次最大回答长度（128K 约 8 万汉字）；&#10;• 思考模式：混合思考支持按需开关深度推理；仅思考强制开启思维链，不可关闭；&#10;• JSON 能力：严格 JSON 按预设字段强约束（Beta 表示公测阶段）；仅合法 JSON 只保语法合法；&#10;• Batch：离线异步批处理接口，通常享 5 折优惠。">?</span></th>
+              <th>隐私与 SLA 归属<span class="help-icon" tabindex="0" data-tip-title="隐私条款、SLA 与归属说明" data-tip="• SLA（服务等级协议）：服务商对 API 可用性的书面承诺（如 99.9% 对应月故障 ≤43 分钟，违约可赔付）；「无平台 SLA」指不享云平台兜底，「SLA 待查」指公开文档尚未查到明确承诺。&#10;• 随渠道：隐私与 SLA 继承所属云平台协议；&#10;• 单独条款：三方直供阻断继承，需单独核对实际推理方协议。">?</span></th>
+              <th class="r">单次 / 千次估算<span class="help-icon" tabindex="0" data-tip-title="单次 / 千次费用与单价说明" data-tip="• 主数字：按左栏参数算出的单次调用预估费（点击金额可展开逐项公式与命中档位）；&#10;• 千次估算：单次费用 × 1,000，方便对照业务月度预算；&#10;• 横向黑条：以当前列表最高价模型为满格的相对费用比例；&#10;• 入 / 出单价：每百万输入或输出 Token 的官方单价（¥ 人民币 / $ 美元）。">?</span></th>
+              <th class="r">参照线与详情<span class="help-icon" tabindex="0" data-tip-title="参照价格线（100% / 150%）与详情" data-tip="• 设为参照：将该模型费用记作 100% 标尺，快速区分预算内（≤100%）、临界（100%–150%）与超线（>150%）模型；&#10;• 详情：查看网信办备案号、官方协议原文出处，并一键复制 API 评测配置。">?</span></th>
+            </tr>
+          </thead>
+          <tbody id="model-tbody"></tbody>
+        </table>
+      </div>
+    </div>
+
+    <div id="compare-panel" style="display:none">
+      <div class="compare-head">
+        <div class="kpi-title">
+          <h2>同模型 / 同族跨渠道并排对比</h2>
+          <p>排查同一系列在不同渠道上的价格、条款归属与底层网关共用情况</p>
+        </div>
+        <select id="cmp-group" class="flt-sel"></select>
+      </div>
+      <div class="compare-grid" id="compare-grid"></div>
+    </div>
+  </main>
+</div>
+
+<div class="drawer-backdrop" id="drawer-bg" onclick="if(event.target===this) closeDrawer()">
+  <aside class="drawer" id="drawer-body"></aside>
+</div>
+<div id="global-tooltip" class="g-tip" role="tooltip"></div>
+
+<script>
+// === PRICING_ENGINE_START ===
+function _round8(num) {
+  return Number(num.toFixed(8));
+}
+
+function _inRange(val, pair) {
+  const lo = pair[0];
+  const hi = pair[1];
+  if (val < lo) return false;
+  if (hi !== null && hi !== undefined && val >= hi) return false;
+  return true;
+}
+
+function _resolveCacheHitPrice(tier, cacheMode, hasCacheHit, warnings) {
+  if (cacheMode === "none") return tier.input;
+  if (cacheMode === "explicit") {
+    if (tier.cache_hit_explicit !== null && tier.cache_hit_explicit !== undefined) {
+      return tier.cache_hit_explicit;
+    }
+    if (tier.cache_hit_implicit !== null && tier.cache_hit_implicit !== undefined) {
+      if (hasCacheHit) warnings.push("显式缓存命中价缺失，已回退为隐式缓存命中价");
+      return tier.cache_hit_implicit;
+    }
+    if (hasCacheHit) warnings.push("缓存命中价缺失，已回退为普通输入价");
+    return tier.input;
+  }
+  if (tier.cache_hit_implicit !== null && tier.cache_hit_implicit !== undefined) {
+    return tier.cache_hit_implicit;
+  }
+  if (hasCacheHit) warnings.push("隐式缓存命中价缺失，已回退为普通输入价");
+  return tier.input;
+}
+
+function _resolveReasoningPrice(tier, reasoningTokens, warnings) {
+  if (tier.reasoning !== null && tier.reasoning !== undefined) return tier.reasoning;
+  if (reasoningTokens > 0) warnings.push("未单列思考单价，按输出单价计费");
+  return tier.output;
+}
+
+function _filterNonBracketTiers(tiers, reqThinking, reqTimeWindow, reqServiceTier, warnings) {
+  const matched = [];
+  for (const t of tiers) {
+    const w = t.when;
+    if (w.service_tier !== reqServiceTier) continue;
+    if (w.thinking !== "any" && w.thinking !== reqThinking) continue;
+    matched.push(t);
+  }
+  const exactTw = matched.filter(
+    (t) => t.when.time_window === "all" || t.when.time_window === reqTimeWindow
+  );
+  if (exactTw.length > 0) return exactTw;
+
+  if (reqTimeWindow === "all") {
+    const peakTw = matched.filter((t) => t.when.time_window === "peak");
+    if (peakTw.length > 0) {
+      warnings.push("未指定时段，峰谷分时模型按高峰时段（peak）保守估算");
+      return peakTw;
+    }
+  }
+  return [];
+}
+
+function estimateSingleCall(pricing, req) {
+  const currency = pricing.currency || "CNY";
+  const inputTokens = Math.max(0, Math.trunc(Number(req.input_tokens || 0)));
+  const outputTokens = Math.max(0, Math.trunc(Number(req.output_tokens || 0)));
+  const reasoningTokens = Math.max(0, Math.trunc(Number(req.reasoning_tokens || 0)));
+  let cacheHitRate = Number(req.cache_hit_rate || 0);
+  cacheHitRate = Math.min(1.0, Math.max(0.0, cacheHitRate));
+  const cacheMode = req.cache_mode || "implicit";
+  const cacheWriteTokens = Math.max(0, Math.trunc(Number(req.cache_write_tokens || 0)));
+  const reqThinking = req.thinking || (reasoningTokens > 0 ? "on" : "off");
+  const reqTimeWindow = req.time_window || "all";
+  const reqServiceTier = req.service_tier || "standard";
+  const cacheStorageHours = Number(req.cache_storage_hours || 0);
+
+  const warnings = [];
+  if (pricing.multimodal_billing_note && !req.multimodal_included) {
+    warnings.push("未传入图片/视频换算量，多模态附加费用未计入");
+  }
+
+  const tierBasis = pricing.tier_basis || "input_tokens";
+  const billingRule = pricing.billing_rule || "whole_request";
+  const tiers = pricing.tiers || [];
+
+  const candidates = _filterNonBracketTiers(
+    tiers, reqThinking, reqTimeWindow, reqServiceTier, warnings
+  );
+  if (candidates.length === 0) {
+    return {
+      status: "incomplete",
+      reason: "no_matching_tier_for_conditions",
+      currency,
+      total_cost: null,
+      matched_tiers: [],
+      effective_rates_per_1m: null,
+      breakdown: null,
+      warnings,
+    };
+  }
+
+  const billableOut = outputTokens + reasoningTokens;
+  const basisTokens = tierBasis === "input_tokens" ? inputTokens : (inputTokens + billableOut);
+
+  if (billingRule === "whole_request") {
+    let hitTier = null;
+    for (const t of candidates) {
+      const w = t.when;
+      if (_inRange(basisTokens, w.input_tokens) && _inRange(billableOut, w.output_tokens)) {
+        hitTier = t;
+        break;
+      }
+    }
+    if (!hitTier) {
+      return {
+        status: "incomplete",
+        reason: "no_matching_token_range",
+        currency,
+        total_cost: null,
+        matched_tiers: [],
+        effective_rates_per_1m: null,
+        breakdown: null,
+        warnings,
+      };
+    }
+    if (hitTier.input === null || hitTier.input === undefined || hitTier.output === null || hitTier.output === undefined) {
+      return {
+        status: "incomplete",
+        reason: "missing_input_or_output_price",
+        currency,
+        total_cost: null,
+        matched_tiers: [hitTier.label],
+        effective_rates_per_1m: null,
+        breakdown: null,
+        warnings,
+      };
+    }
+
+    const hitTokens = inputTokens * cacheHitRate;
+    const missTokens = Math.max(0.0, inputTokens - hitTokens);
+    const pIn = Number(hitTier.input);
+    const pHit = Number(_resolveCacheHitPrice(hitTier, cacheMode, hitTokens > 0, warnings));
+    const pOut = Number(hitTier.output);
+    const pReas = Number(_resolveReasoningPrice(hitTier, reasoningTokens, warnings));
+    const pWrite = (hitTier.cache_write_explicit !== null && hitTier.cache_write_explicit !== undefined)
+      ? Number(hitTier.cache_write_explicit)
+      : pIn;
+
+    let storageCost = 0.0;
+    if (hitTier.cache_storage_per_hour !== null && hitTier.cache_storage_per_hour !== undefined) {
+      if (cacheStorageHours > 0 && hitTokens > 0) {
+        storageCost = (hitTokens * Number(hitTier.cache_storage_per_hour) * cacheStorageHours) / 1000000.0;
+      } else {
+        warnings.push("支持显式缓存按小时存储费，当前未计入存储时长费");
+      }
+    }
+
+    const cMiss = (missTokens * pIn) / 1000000.0;
+    const cHit = (hitTokens * pHit) / 1000000.0;
+    const cWrite = (cacheWriteTokens * pWrite) / 1000000.0;
+    const cOut = (outputTokens * pOut) / 1000000.0;
+    const cReas = (reasoningTokens * pReas) / 1000000.0;
+    const total = _round8(cMiss + cHit + cWrite + cOut + cReas + storageCost);
+
+    return {
+      status: "ok",
+      currency,
+      total_cost: total,
+      matched_tiers: [hitTier.label],
+      effective_rates_per_1m: {
+        input: pIn,
+        cache_hit: pHit,
+        output: pOut,
+        reasoning: pReas,
+      },
+      breakdown: {
+        input_miss_tokens: missTokens,
+        input_miss_cost: _round8(cMiss),
+        input_hit_tokens: hitTokens,
+        input_hit_cost: _round8(cHit),
+        cache_write_tokens: cacheWriteTokens,
+        cache_write_cost: _round8(cWrite),
+        output_tokens: outputTokens,
+        output_cost: _round8(cOut),
+        reasoning_tokens: reasoningTokens,
+        reasoning_cost: _round8(cReas),
+        storage_cost: _round8(storageCost),
+      },
+      warnings,
+    };
+  }
+
+  // billing_rule === "marginal"
+  const outFiltered = candidates
+    .filter((t) => _inRange(billableOut, t.when.output_tokens))
+    .sort((a, b) => a.when.input_tokens[0] - b.when.input_tokens[0]);
+  if (outFiltered.length === 0) {
+    return {
+      status: "incomplete",
+      reason: "no_matching_marginal_tiers",
+      currency,
+      total_cost: null,
+      matched_tiers: [],
+      effective_rates_per_1m: null,
+      breakdown: null,
+      warnings,
+    };
+  }
+
+  function _sliceSpan(startPos, endPos) {
+    const slices = [];
+    let cursor = startPos;
+    for (const t of outFiltered) {
+      const lo = t.when.input_tokens[0];
+      const hi = t.when.input_tokens[1];
+      const hiEff = (hi === null || hi === undefined) ? Infinity : hi;
+      if (endPos <= lo || cursor >= hiEff) continue;
+      const segLo = Math.max(cursor, lo);
+      const segHi = Math.min(endPos, hiEff);
+      if (segHi > segLo) {
+        slices.push([t, segHi - segLo]);
+        cursor = segHi;
+      }
+      if (cursor >= endPos) break;
+    }
+    return cursor < endPos ? null : slices;
+  }
+
+  const inSlices = inputTokens > 0 ? _sliceSpan(0, inputTokens) : [[outFiltered[0], 0]];
+  if (!inSlices) {
+    return {
+      status: "incomplete",
+      reason: "marginal_input_gap",
+      currency,
+      total_cost: null,
+      matched_tiers: [],
+      effective_rates_per_1m: null,
+      breakdown: null,
+      warnings,
+    };
+  }
+
+  const matchedLabels = [];
+  let cMiss = 0.0;
+  let cHit = 0.0;
+  let totalHit = 0.0;
+  let totalMiss = 0.0;
+  for (const [t, span] of inSlices) {
+    if (t.input === null || t.input === undefined || t.output === null || t.output === undefined) {
+      return {
+        status: "incomplete",
+        reason: "missing_input_or_output_price",
+        currency,
+        total_cost: null,
+        matched_tiers: [t.label],
+        effective_rates_per_1m: null,
+        breakdown: null,
+        warnings,
+      };
+    }
+    if (!matchedLabels.includes(t.label)) matchedLabels.push(t.label);
+    const sHit = span * cacheHitRate;
+    const sMiss = span - sHit;
+    const pIn = Number(t.input);
+    const pHit = Number(_resolveCacheHitPrice(t, cacheMode, sHit > 0, warnings));
+    cMiss += (sMiss * pIn) / 1000000.0;
+    cHit += (sHit * pHit) / 1000000.0;
+    totalHit += sHit;
+    totalMiss += sMiss;
+  }
+
+  let cOut = 0.0;
+  let cReas = 0.0;
+  let lastT = inSlices[inSlices.length - 1][0];
+  if (tierBasis === "input_tokens") {
+    const pOut = Number(lastT.output);
+    const pReas = Number(_resolveReasoningPrice(lastT, reasoningTokens, warnings));
+    cOut = (outputTokens * pOut) / 1000000.0;
+    cReas = (reasoningTokens * pReas) / 1000000.0;
+  } else {
+    const outSlices = outputTokens > 0 ? _sliceSpan(inputTokens, inputTokens + outputTokens) : [[lastT, 0]];
+    const reasSlices = reasoningTokens > 0 ? _sliceSpan(inputTokens + outputTokens, inputTokens + billableOut) : [[lastT, 0]];
+    if (!outSlices || !reasSlices) {
+      return {
+        status: "incomplete",
+        reason: "marginal_total_gap",
+        currency,
+        total_cost: null,
+        matched_tiers: matchedLabels,
+        effective_rates_per_1m: null,
+        breakdown: null,
+        warnings,
+      };
+    }
+    for (const [t, span] of outSlices) {
+      if (t.output === null || t.output === undefined) {
+        return { status: "incomplete", reason: "missing_output_price", currency, total_cost: null, matched_tiers: matchedLabels, effective_rates_per_1m: null, breakdown: null, warnings };
+      }
+      if (!matchedLabels.includes(t.label)) matchedLabels.push(t.label);
+      cOut += (span * Number(t.output)) / 1000000.0;
+    }
+    for (const [t, span] of reasSlices) {
+      if (t.output === null || t.output === undefined) {
+        return { status: "incomplete", reason: "missing_output_price", currency, total_cost: null, matched_tiers: matchedLabels, effective_rates_per_1m: null, breakdown: null, warnings };
+      }
+      if (!matchedLabels.includes(t.label)) matchedLabels.push(t.label);
+      const pR = Number(_resolveReasoningPrice(t, span, warnings));
+      cReas += (span * pR) / 1000000.0;
+    }
+    lastT = reasoningTokens > 0 ? reasSlices[reasSlices.length - 1][0] : outSlices[outSlices.length - 1][0];
+  }
+
+  const pWrite = (lastT.cache_write_explicit !== null && lastT.cache_write_explicit !== undefined)
+    ? Number(lastT.cache_write_explicit)
+    : Number(lastT.input);
+  const cWrite = (cacheWriteTokens * pWrite) / 1000000.0;
+  const total = _round8(cMiss + cHit + cWrite + cOut + cReas);
+
+  const effIn = totalMiss > 0 ? (cMiss * 1000000.0) / totalMiss : Number(lastT.input);
+  const effHit = totalHit > 0 ? (cHit * 1000000.0) / totalHit : Number(_resolveCacheHitPrice(lastT, cacheMode, false, warnings));
+  const effOut = outputTokens > 0 ? (cOut * 1000000.0) / outputTokens : Number(lastT.output);
+  const effReas = reasoningTokens > 0 ? (cReas * 1000000.0) / reasoningTokens : Number(_resolveReasoningPrice(lastT, 0, warnings));
+
+  return {
+    status: "ok",
+    currency,
+    total_cost: total,
+    matched_tiers: matchedLabels,
+    effective_rates_per_1m: {
+      input: _round8(effIn),
+      cache_hit: _round8(effHit),
+      output: _round8(effOut),
+      reasoning: _round8(effReas),
+    },
+    breakdown: {
+      input_miss_tokens: totalMiss,
+      input_miss_cost: _round8(cMiss),
+      input_hit_tokens: totalHit,
+      input_hit_cost: _round8(cHit),
+      cache_write_tokens: cacheWriteTokens,
+      cache_write_cost: _round8(cWrite),
+      output_tokens: outputTokens,
+      output_cost: _round8(cOut),
+      reasoning_tokens: reasoningTokens,
+      reasoning_cost: _round8(cReas),
+      storage_cost: 0.0,
+    },
+    warnings,
+  };
+}
+// === PRICING_ENGINE_END ===
+
+const CATALOG_DATA = /*__CATALOG_JSON__*/null;
+const state = { view: "table", expandedIds: new Set(), drawerModelId: null, drawerLevel: null, activePreset: "summary" };
+
+const CUSTOM_SCENARIO_DESC = "当前使用你手动调整的自定义参数进行实时试算：在左栏修改字数、缓存命中率、深度思考或服务档位时，右侧费用与排名会立即重算。";
+const PRESETS = {
+  route:   { name: "分类 / 路由", inp: 5000,  out: 100,  thinking: "off", reasMode: "abs",  reasVal: 0,   cacheRate: 80, cacheMode: "implicit", tw: "all",     st: "standard", desc: "适用于客服工单分流、用户意图识别与内容打标：固定提示词复用率高（缓存 80%），仅需输出简短标签且无需深度思考，适合低价高速模型。" },
+  summary: { name: "长文摘要",    inp: 10000, out: 800,  thinking: "off", reasMode: "abs",  reasVal: 0,   cacheRate: 45, cacheMode: "implicit", tw: "all",     st: "standard", desc: "适用于研报总结、会议纪要提炼与合同字段抽取：单次读入较长文本（约 6,500 汉字），输出约 520 汉字结构化内容，并默认启用 45% 前缀缓存复用。" },
+  reason:  { name: "复杂推理",    inp: 8000,  out: 1500, thinking: "on",  reasMode: "mult", reasVal: 3.0, cacheRate: 0,  cacheMode: "implicit", tw: "all",     st: "standard", desc: "适用于代码架构设计、多步数学/财税推理与深度分析：已开启「深度思考」，模型会额外生成约 3 倍于回答的内部思维链，推理更深但输出成本明显更高。" },
+  batch:   { name: "离线批处理",  inp: 10000, out: 500,  thinking: "off", reasMode: "abs",  reasVal: 0,   cacheRate: 0,  cacheMode: "none",     tw: "offpeak", st: "batch",    desc: "适用于历史数据批量清洗、离线文案生成与次日报告汇总：不要求实时返回，走异步 Batch 批处理与闲时通道，享受约 5 折低价。" },
+};
+
+const MOD_ZH = { text: "文本", image: "图片", video: "视频", audio: "音频", file: "文档" };
+const STATUS_ZH = { supported: "支持", unsupported: "不支持", beta: "Beta 慎用", unverified: "未查实" };
+const TRAIN_ZH = { no: "不用于训练", opt_out: "可关闭训练", yes: "可能用于训练", unverified: "训练条款未查实" };
+const ZDR_ZH = { supported: "ZDR 支持", enterprise_only: "仅企业版 ZDR", unsupported: "不支持 ZDR", unverified: "ZDR 未查实" };
+const REASON_ZH = {
+  no_matching_tier_for_conditions: "当前服务档位/时段不支持",
+  no_matching_token_range: "输入长度超出已收录计价区间",
+  missing_input_or_output_price: "商用单价暂未公开",
+  missing_output_price: "输出单价暂未公开",
+  no_matching_marginal_tiers: "未匹配到阶梯计价档位",
+  marginal_input_gap: "输入分段计价存在缺口",
+  marginal_total_gap: "总长分段计价存在缺口",
+};
+
+function esc(s) {
+  return String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+}
+
+function fmtTokens(n) {
+  if (n === null || n === undefined) return "未查到";
+  if (n >= 1000000 && n % 1000000 === 0) return (n / 1000000) + "M";
+  if (n >= 1024 && n % 1024 === 0) return (n / 1024) + "K";
+  return String(n);
+}
+
+function fmtSla(val) {
+  if (!val) return "SLA 待查";
+  if (val === "none_guaranteed_by_platform") return "无平台 SLA";
+  return `SLA ${val}`;
+}
+
+function sym(cur) { return cur === "USD" ? "$" : "¥"; }
+
+function fmtMoney(v, cur) {
+  if (v === null || v === undefined) return "估算不完整";
+  return sym(cur) + v.toFixed(6).replace(/\.?0+$/, "");
+}
+
+function fmtPer1k(v, cur) {
+  if (v === null || v === undefined) return "";
+  const k = v * 1000;
+  return sym(cur) + (k >= 10 ? k.toFixed(1) : k.toFixed(2)).replace(/\.?0+$/, "");
+}
+
+function approxChars(tok) {
+  return "约 " + Math.round(Number(tok || 0) * 0.65).toLocaleString("zh-CN") + " 汉字";
+}
+
+function setThinking(val) {
+  document.getElementById("thinking-mode").value = val;
+  document.getElementById("thk-btn-off").classList.toggle("active", val === "off");
+  document.getElementById("thk-btn-on").classList.toggle("active", val === "on");
+  if (val === "on" && Number(document.getElementById("reas-val").value) === 0) {
+    document.getElementById("reas-mode").value = "mult";
+    document.getElementById("reas-val").value = "3.0";
+    document.getElementById("reas-val").step = "0.5";
+  }
+  clearPresetHighlight();
+  render();
+}
+
+function setTierFilter(tier) {
+  document.getElementById("flt-tier").value = tier;
+  document.querySelectorAll(".tier-tab").forEach((b) => b.classList.toggle("active", b.dataset.tier === tier));
+  render();
+}
+
+function resetFilters() {
+  document.getElementById("flt-q").value = "";
+  document.getElementById("flt-vendor").value = "";
+  document.getElementById("flt-channel").value = "";
+  document.getElementById("flt-tier").value = "";
+  ["flt-img", "flt-vid", "flt-json", "flt-no-train", "flt-zdr"].forEach((id) => {
+    document.getElementById(id).checked = false;
+  });
+  document.querySelectorAll(".tier-tab").forEach((b) => b.classList.toggle("active", b.dataset.tier === ""));
+  render();
+}
+
+function updateHelperHints() {
+  const inp = Number(document.getElementById("inp-tokens").value || 0);
+  const out = Number(document.getElementById("out-tokens").value || 0);
+  document.getElementById("inp-char-hint").textContent = approxChars(inp);
+  document.getElementById("out-char-hint").textContent = approxChars(out);
+
+  const tMode = document.getElementById("thinking-mode").value;
+  document.getElementById("thk-btn-off").classList.toggle("active", tMode === "off");
+  document.getElementById("thk-btn-on").classList.toggle("active", tMode === "on");
+  const showReas = tMode === "on";
+  document.getElementById("reas-mode-wrap").style.display = showReas ? "block" : "none";
+  document.getElementById("reas-val-wrap").style.display = showReas ? "block" : "none";
+  document.getElementById("thinking-hint").textContent = showReas ? "思考字数将计入输出成本" : "分类/抽取建议关闭";
+  let estReas = 0;
+  if (showReas) {
+    const rMode = document.getElementById("reas-mode").value;
+    const rVal = Number(document.getElementById("reas-val").value || 0);
+    estReas = rMode === "mult" ? Math.round(out * rVal) : Math.round(rVal);
+    document.getElementById("reas-char-hint").textContent = `${estReas.toLocaleString("zh-CN")} tok`;
+  }
+
+  const cr = document.getElementById("cache-rate").value || 0;
+  const cmMap = { implicit: "隐式", explicit: "显式", none: "关" };
+  const cm = cmMap[document.getElementById("cache-mode").value] || "隐式";
+  const stMap = { standard: "标准在线", batch: "批量半价", flex_low_priority: "低优在线" };
+  const st = stMap[document.getElementById("service-tier").value] || "标准在线";
+  const twRaw = document.getElementById("time-window").value;
+  const twMap = { all: "保守按高峰", peak: "高峰", offpeak: "空闲半价" };
+  const tw = twMap[twRaw] || "保守按高峰";
+  document.getElementById("adv-summary").textContent = `缓存 ${cr}% (${cm}) · ${st} · ${tw}`;
+
+  const scName = state.activePreset ? PRESETS[state.activePreset].name : "自定义试算";
+  const scDesc = state.activePreset ? PRESETS[state.activePreset].desc : CUSTOM_SCENARIO_DESC;
+  document.getElementById("stage-badge").textContent = state.activePreset ? "预设场景" : "自定义参数";
+  document.getElementById("stage-heading").textContent = scName;
+  document.getElementById("stage-desc").textContent = scDesc;
+
+  const pills = [
+    `输入 ${inp.toLocaleString("zh-CN")} tok (${approxChars(inp)})`,
+    `输出 ${out.toLocaleString("zh-CN")} tok (${approxChars(out)})`,
+    showReas ? `深度思考开启 (${estReas.toLocaleString("zh-CN")} tok)` : "思考关闭",
+    `缓存 ${cr}% (${cm})`,
+    twRaw !== "all" ? `${st} · ${tw}` : st,
+  ];
+  document.getElementById("stage-param-tags").innerHTML = pills
+    .map((p) => `<span class="param-pill">${esc(p)}</span>`)
+    .join("");
+}
+
+function toggleGuide() {
+  const bar = document.getElementById("guide-bar");
+  const btn = document.getElementById("guide-toggle-btn");
+  const open = !bar.classList.contains("open");
+  bar.classList.toggle("open", open);
+  btn.classList.toggle("active", open);
+}
+
+function setAsRef(id) {
+  const sel = document.getElementById("ref-select");
+  sel.value = sel.value === id ? "" : id;
+  render();
+}
+
+function clearPresetHighlight() {
+  state.activePreset = null;
+  document.querySelectorAll(".preset-pill").forEach((b) => b.classList.remove("active"));
+}
+
+function applyPreset(key) {
+  const p = PRESETS[key];
+  if (!p) return;
+  state.activePreset = key;
+  document.getElementById("inp-tokens").value = p.inp;
+  document.getElementById("out-tokens").value = p.out;
+  document.getElementById("thinking-mode").value = p.thinking;
+  document.getElementById("reas-mode").value = p.reasMode;
+  document.getElementById("reas-val").value = p.reasVal;
+  document.getElementById("reas-val").step = p.reasMode === "mult" ? "0.5" : "100";
+  document.getElementById("cache-rate").value = p.cacheRate;
+  document.getElementById("cache-mode").value = p.cacheMode;
+  document.getElementById("time-window").value = p.tw;
+  document.getElementById("service-tier").value = p.st;
+  document.querySelectorAll(".preset-pill").forEach((b) => b.classList.toggle("active", b.dataset.preset === key));
+  render();
+}
+
+function initTooltips() {
+  const tipEl = document.getElementById("global-tooltip");
+  let activeTrigger = null;
+
+  function showTip(trigger) {
+    const text = trigger.getAttribute("data-tip");
+    if (!text) return;
+    const title = trigger.getAttribute("data-tip-title");
+    activeTrigger = trigger;
+    tipEl.innerHTML = (title ? `<div class="g-tip-title">${esc(title)}</div>` : "") + esc(text);
+    tipEl.style.display = "block";
+    tipEl.style.left = "0px";
+    tipEl.style.top = "0px";
+    const r = trigger.getBoundingClientRect();
+    const tw = tipEl.offsetWidth;
+    const th = tipEl.offsetHeight;
+    let top = r.bottom + 8;
+    if (top + th > window.innerHeight - 10) top = Math.max(10, r.top - th - 8);
+    let left = r.left + r.width / 2 - tw / 2;
+    left = Math.max(10, Math.min(left, window.innerWidth - tw - 10));
+    tipEl.style.left = Math.round(left) + "px";
+    tipEl.style.top = Math.round(top) + "px";
+  }
+
+  function hideTip() {
+    activeTrigger = null;
+    tipEl.style.display = "none";
+  }
+
+  document.addEventListener("mouseover", (e) => { const el = e.target.closest(".help-icon, [data-tip]"); if (el) showTip(el); });
+  document.addEventListener("mouseout", (e) => { const el = e.target.closest(".help-icon, [data-tip]"); if (el && el === activeTrigger) hideTip(); });
+  document.addEventListener("focusin", (e) => { const el = e.target.closest(".help-icon, [data-tip]"); if (el) showTip(el); });
+  document.addEventListener("focusout", (e) => { const el = e.target.closest(".help-icon, [data-tip]"); if (el && el === activeTrigger) hideTip(); });
+  document.addEventListener("scroll", hideTip, true);
+}
+
+function getCalcRequest(m) {
+  const inp = Math.max(0, Number(document.getElementById("inp-tokens").value || 0));
+  const out = Math.max(0, Number(document.getElementById("out-tokens").value || 0));
+  const uiThinking = document.getElementById("thinking-mode").value;
+  const reasMode = document.getElementById("reas-mode").value;
+  const reasRaw = Math.max(0, Number(document.getElementById("reas-val").value || 0));
+  const cacheRate = Math.min(1, Math.max(0, Number(document.getElementById("cache-rate").value || 0) / 100));
+  const cacheMode = document.getElementById("cache-mode").value;
+  const tw = document.getElementById("time-window").value;
+  const st = document.getElementById("service-tier").value;
+
+  const isOnlyReasoning = (m.reasoning || {}).mode === "reasoning_only";
+  const effThinking = isOnlyReasoning ? "on" : uiThinking;
+  let reasTokens = 0;
+  if (effThinking === "on") {
+    reasTokens = reasMode === "mult" ? Math.round(out * reasRaw) : Math.round(reasRaw);
+  }
+  return {
+    input_tokens: inp,
+    output_tokens: out,
+    reasoning_tokens: reasTokens,
+    cache_hit_rate: cacheRate,
+    cache_mode: cacheMode,
+    time_window: tw,
+    service_tier: st,
+    thinking: effThinking,
+    _only_reasoning_no_tok: isOnlyReasoning && reasTokens === 0,
+  };
+}
+
+function initControls() {
+  initTooltips();
+  const data = CATALOG_DATA;
+  if (!data || !data.models) {
+    document.getElementById("meta-line").textContent = "未注入 catalog.json 数据，请先运行 build_and_check.py";
+    return;
+  }
+  const c = data.counts || { filings: 0, channels: 0, models: data.models.length };
+  document.getElementById("meta-line").textContent =
+    `${c.models} 款模型 · ${c.channels} 家渠道 · ${c.filings} 项备案`;
+
+  const vendors = [...new Set(data.models.map((m) => m.vendor))].sort();
+  const vSel = document.getElementById("flt-vendor");
+  vendors.forEach((v) => vSel.add(new Option(v, v)));
+
+  const channels = [...new Set(data.models.map((m) => m.channel_meta.channel_name))].sort();
+  const cSel = document.getElementById("flt-channel");
+  channels.forEach((ch) => cSel.add(new Option(ch, ch)));
+
+  const rSel = document.getElementById("ref-select");
+  data.models.forEach((m) => rSel.add(new Option(`${m.model} (${m.channel_meta.channel_name})`, m.id)));
+
+  const cmpGroups = [...new Set(data.models.map((m) => m.family))].sort();
+  const gSel = document.getElementById("cmp-group");
+  gSel.add(new Option("全部模型族", ""));
+  cmpGroups.forEach((g) => gSel.add(new Option(`${g} 系列`, g)));
+
+  const calcIds = ["inp-tokens", "out-tokens", "reas-mode", "reas-val", "cache-rate", "cache-mode", "time-window", "service-tier"];
+  calcIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.addEventListener("input", () => { clearPresetHighlight(); render(); });
+    if (el.tagName === "SELECT") el.addEventListener("change", () => { clearPresetHighlight(); render(); });
+  });
+
+  const filterIds = ["ref-select", "flt-q", "flt-vendor", "flt-channel", "flt-tier", "flt-img", "flt-vid", "flt-json", "flt-no-train", "flt-zdr", "cmp-group"];
+  filterIds.forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.addEventListener("input", render);
+    if (el && el.tagName === "SELECT") el.addEventListener("change", render);
+  });
+
+  document.getElementById("reas-mode").addEventListener("change", () => {
+    const m = document.getElementById("reas-mode").value;
+    const lblText = m === "mult" ? "思考 / 回答倍率" : "思考 Token 数";
+    document.getElementById("reas-val-label").firstChild.textContent = lblText;
+    if (m === "mult" && Number(document.getElementById("reas-val").value) > 20) {
+      document.getElementById("reas-val").value = "3.0";
+      document.getElementById("reas-val").step = "0.5";
+    } else if (m === "abs" && Number(document.getElementById("reas-val").value) <= 10) {
+      document.getElementById("reas-val").value = "2000";
+      document.getElementById("reas-val").step = "100";
+    }
+    render();
+  });
+
+  applyPreset("summary");
+}
+
+function getFilteredModels() {
+  const q = document.getElementById("flt-q").value.trim().toLowerCase();
+  const fv = document.getElementById("flt-vendor").value;
+  const fc = document.getElementById("flt-channel").value;
+  const ft = document.getElementById("flt-tier").value;
+  const fImg = document.getElementById("flt-img").checked;
+  const fVid = document.getElementById("flt-vid").checked;
+  const fJson = document.getElementById("flt-json").checked;
+  const fNoTrain = document.getElementById("flt-no-train").checked;
+  const fZdr = document.getElementById("flt-zdr").checked;
+
+  return CATALOG_DATA.models.filter((m) => {
+    if (fv && m.vendor !== fv) return false;
+    if (fc && m.channel_meta.channel_name !== fc) return false;
+    if (ft && m.tier.value !== ft) return false;
+    if (fImg && !m.specs.input_modalities.includes("image")) return false;
+    if (fVid && !m.specs.input_modalities.includes("video")) return false;
+    if (fJson && m.interfaces.strict_json.status !== "supported") return false;
+    if (fNoTrain && m.data_terms.training_use !== "no") return false;
+    if (fZdr && !["supported", "enterprise_only"].includes(m.data_terms.zero_data_retention)) return false;
+    if (q) {
+      const hay = `${m.id} ${m.vendor} ${m.channel_meta.channel_name} ${m.inference_provider} ${m.notes || ""}`.toLowerCase();
+      if (!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+
+function computeRow(m) {
+  const req = getCalcRequest(m);
+  const res = estimateSingleCall(m.pricing, req);
+  const warns = [...(res.warnings || [])];
+  if (req._only_reasoning_no_tok) {
+    warns.push("仅思考模式（不可关闭），当前未计思考字数，实际费用会更高");
+  }
+  return { m, req, res, warns };
+}
+
+function render() {
+  updateHelperHints();
+  if (!CATALOG_DATA || !CATALOG_DATA.models) return;
+  const hasActiveFlt = Boolean(
+    document.getElementById("flt-q").value.trim() ||
+    document.getElementById("flt-vendor").value ||
+    document.getElementById("flt-channel").value ||
+    document.getElementById("flt-tier").value ||
+    document.getElementById("flt-img").checked ||
+    document.getElementById("flt-vid").checked ||
+    document.getElementById("flt-json").checked ||
+    document.getElementById("flt-no-train").checked ||
+    document.getElementById("flt-zdr").checked
+  );
+  const resetBtn = document.getElementById("flt-reset-btn");
+  if (resetBtn) resetBtn.style.display = hasActiveFlt ? "inline-flex" : "none";
+  const refId = document.getElementById("ref-select").value;
+  let refCost = null;
+  if (refId) {
+    const refModel = CATALOG_DATA.models.find((x) => x.id === refId);
+    if (refModel) {
+      const rr = computeRow(refModel);
+      if (rr.res.status === "ok") refCost = rr.res.total_cost;
+    }
+  }
+
+  const rows = getFilteredModels().map(computeRow);
+  rows.sort((a, b) => {
+    const ao = a.res.status === "ok" ? 0 : 1;
+    const bo = b.res.status === "ok" ? 0 : 1;
+    if (ao !== bo) return ao - bo;
+    const ac = a.res.total_cost ?? Infinity;
+    const bc = b.res.total_cost ?? Infinity;
+    if (ac !== bc) return ac - bc;
+    return a.m.id.localeCompare(b.m.id);
+  });
+
+  const priced = rows.filter((x) => x.res.status === "ok");
+  if (priced.length > 0) {
+    const minR = priced[0];
+    const maxR = priced[priced.length - 1];
+    document.getElementById("kpi-min").textContent = fmtMoney(minR.res.total_cost, minR.res.currency);
+    document.getElementById("kpi-min-model").textContent = `${minR.m.model} 最低`;
+    document.getElementById("kpi-range").textContent =
+      priced.length === 1
+        ? fmtPer1k(minR.res.total_cost, minR.res.currency)
+        : `${fmtPer1k(minR.res.total_cost, minR.res.currency)} – ${fmtPer1k(maxR.res.total_cost, maxR.res.currency)}`;
+  } else {
+    document.getElementById("kpi-min").textContent = "-";
+    document.getElementById("kpi-min-model").textContent = "暂无可估算模型";
+    document.getElementById("kpi-range").textContent = "-";
+  }
+  document.getElementById("kpi-count").textContent = `${rows.length} / ${CATALOG_DATA.models.length}`;
+
+  if (state.view === "table") renderTable(rows, refCost);
+  else renderCompare(rows);
+}
+
+function renderTable(rows, refCost) {
+  const tbody = document.getElementById("model-tbody");
+  const refId = document.getElementById("ref-select").value;
+  if (rows.length === 0) {
+    tbody.innerHTML = `<tr><td colspan="5" style="text-align:center;color:var(--muted);padding:42px">当前筛选条件下无匹配模型</td></tr>`;
+    return;
+  }
+  const priced = rows.filter((x) => x.res.status === "ok" && x.res.total_cost > 0);
+  const maxCost = priced.length > 0 ? Math.max(...priced.map((x) => x.res.total_cost)) : 0;
+
+  const html = [];
+  for (const { m, res, warns } of rows) {
+    const hMap = { first_party: "原厂自营", cloud_hosted: "云托管", third_party_direct: "三方直供" };
+    const hText = hMap[m.hosting_mode] || m.hosting_mode;
+    const isDirect = m.hosting_mode === "third_party_direct";
+    const cSym = res.currency === "USD" ? "$" : "¥";
+
+    const modsText = m.specs.input_modalities.map((k) => MOD_ZH[k] || k).join("/");
+    const rText = m.reasoning.mode === "reasoning_only" ? "仅思考" : (m.reasoning.mode === "hybrid" ? "混合思考" : "非思考");
+    const jsonText = m.interfaces.strict_json.status === "supported"
+      ? "严格 JSON"
+      : (m.interfaces.strict_json.status === "beta"
+        ? "严格 JSON(Beta)"
+        : (m.interfaces.strict_json.mode === "json_object" ? "仅合法 JSON" : "无严格 JSON"));
+    const batchTag = m.interfaces.batch.status === "supported"
+      ? " · Batch"
+      : (m.interfaces.batch.status === "unsupported" ? " · 无 Batch" : "");
+
+    const trainOk = m.data_terms.training_use === "no";
+    const trainDot = trainOk ? "dot-ok" : "dot-warn";
+    const trainText = TRAIN_ZH[m.data_terms.training_use] || m.data_terms.training_use;
+    const termsSrc = m._field_sources.data_terms === "model" ? "单独条款" : "随渠道";
+    const slaVal = fmtSla(m.sla.availability);
+    const zdrTag = m.data_terms.zero_data_retention === "supported"
+      ? " · 支持 ZDR"
+      : (m.data_terms.zero_data_retention === "enterprise_only"
+        ? " · 企业版 ZDR"
+        : (["unsupported", "not_offered"].includes(m.data_terms.zero_data_retention) ? " · 无 ZDR" : ""));
+
+    let pctHtml = `<div class="spec-line" style="color:var(--muted);font-weight:400">—</div>`;
+    let actHtml = `<button class="act-btn" onclick="setAsRef('${esc(m.id)}')">设为参照</button>`;
+    if (res.status === "ok" && refCost && refCost > 0) {
+      if (m.id === refId) {
+        pctHtml = `<div class="ref-pct">100% 参照基准</div>`;
+        actHtml = `<button class="act-btn is-ref" onclick="setAsRef('${esc(m.id)}')">取消参照</button>`;
+      } else {
+        const pct = (res.total_cost / refCost) * 100;
+        const sigCls = pct <= 100 ? "sig-ok" : (pct <= 150 ? "sig-warn" : "sig-stop");
+        const lbl = pct <= 100 ? "预算内" : (pct <= 150 ? "临界" : "超线");
+        pctHtml = `<div class="ref-pct ${sigCls}">${pct.toFixed(0)}% · ${lbl}</div>`;
+      }
+    } else if (res.status !== "ok") {
+      pctHtml = `<div class="ref-pct sig-stop">不参与排序</div>`;
+    }
+
+    const r = res.effective_rates_per_1m;
+    const barPct = (res.status === "ok" && maxCost > 0) ? Math.max(4, Math.min(100, Math.round((res.total_cost / maxCost) * 100))) : 0;
+    const costCol = res.status === "ok"
+      ? `<button class="cost-hero" onclick="toggleBreakdown('${esc(m.id)}')">${esc(fmtMoney(res.total_cost, res.currency))}<span style="font-size:11px;font-weight:400;color:var(--muted)"> /次</span></button>
+         <div class="cost-1k">约 ${esc(fmtPer1k(res.total_cost, res.currency))} / 千次</div>
+         <div class="bar-track"><div class="bar-fill" style="width:${barPct}%"></div></div>
+         <div class="rate-mono mono">入 ${cSym}${r.input} · 出 ${cSym}${r.output} /百万tok</div>`
+      : `<div class="sig-stop" style="font-weight:600">估算不完整</div><div class="meta-line">${esc(REASON_ZH[res.reason] || res.reason || "")}</div>`;
+
+    const tierLabel = res.matched_tiers.join(" / ");
+    const tipParts = [];
+    if (tierLabel) tipParts.push(`命中档位：${tierLabel}`);
+    if (isDirect) tipParts.push("三方直供：不享渠道隐私与 SLA 承诺");
+    for (const w of warns) tipParts.push(w);
+    const hasWarnBadge = isDirect || warns.length > 0;
+    const warnBadgeHtml = hasWarnBadge
+      ? `<span class="warn-badge${isDirect ? " stop" : ""}" tabindex="0" data-tip-title="${isDirect ? "三方直供与计费提示" : "计费与场景提示"}" data-tip="${esc(tipParts.join("；"))}">! 提示</span>`
+      : "";
+    const chLine = (m.hosting_mode === "first_party" && m.channel_meta.channel_name.includes("原厂"))
+      ? m.channel_meta.channel_name
+      : `${m.channel_meta.channel_name} · ${hText}`;
+
+    html.push(`<tr class="model-row">
+      <td>
+        <div><button class="model-link" onclick="openDrawer('${esc(m.id)}')">${esc(m.model)}</button><span class="tier-tag">${esc(m.tier.value)}</span></div>
+        <div class="meta-line">${esc(chLine)}${warnBadgeHtml}</div>
+      </td>
+      <td>
+        <div class="spec-line num">上下文 ${esc(fmtTokens(m.specs.context_window_tokens))} · 输出 ${esc(fmtTokens(m.specs.max_output_tokens))}</div>
+        <div class="meta-line">${esc(modsText)} · ${esc(rText)} · ${esc(jsonText)}${esc(batchTag)}</div>
+      </td>
+      <td>
+        <div class="spec-line"><span class="dot ${trainDot}"></span>${esc(trainText)}</div>
+        <div class="meta-line ${m._field_sources.data_terms === "model" ? "sig-warn" : ""}">${esc(slaVal)} · ${esc(termsSrc)}${esc(zdrTag)}</div>
+      </td>
+      <td class="r">${costCol}</td>
+      <td class="r">
+        ${pctHtml}
+        <div class="row-actions">${actHtml}<button class="act-btn act-detail" onclick="openDrawer('${esc(m.id)}')">详情</button></div>
+      </td>
+    </tr>`);
+
+    if (state.expandedIds.has(m.id) && res.status === "ok" && res.breakdown) {
+      const b = res.breakdown;
+      const bdWarns = (isDirect || warns.length > 0)
+        ? `<div class="warn-note" style="margin:0 0 8px">! ${esc((isDirect ? ["三方直供 · 不享渠道隐私与 SLA", ...warns] : warns).join("；"))}</div>`
+        : "";
+      html.push(`<tr class="breakdown-row"><td colspan="5">
+        <div class="bd-meta">
+          <span>命中档位：<strong>${esc(tierLabel || "默认在线")}</strong></span>
+          <span>币种单位：<strong>${esc(res.currency)}（${cSym} / 百万 token）</strong></span>
+          <span>厂商：<strong>${esc(m.vendor)}</strong></span>
+        </div>
+        ${bdWarns}
+        <div class="bd-grid mono">
+          <span>未命中输入 ${b.input_miss_tokens} × ${cSym}${r.input}/百万 = ${cSym}${b.input_miss_cost}</span>
+          <span>缓存命中 ${b.input_hit_tokens} × ${cSym}${r.cache_hit}/百万 = ${cSym}${b.input_hit_cost}</span>
+          <span>输出 ${b.output_tokens} × ${cSym}${r.output}/百万 = ${cSym}${b.output_cost}</span>
+          <span>思考 ${b.reasoning_tokens} × ${cSym}${r.reasoning}/百万 = ${cSym}${b.reasoning_cost}</span>
+          <span>存储/写入 ${cSym}${(b.storage_cost + b.cache_write_cost).toFixed(6)}</span>
+        </div>
+      </td></tr>`);
+    }
+  }
+  tbody.innerHTML = html.join("");
+}
+
+function renderCompare(rows) {
+  const fam = document.getElementById("cmp-group").value;
+  const items = fam ? rows.filter((x) => x.m.family === fam) : rows;
+  const grid = document.getElementById("compare-grid");
+  if (items.length === 0) {
+    grid.innerHTML = `<div style="color:var(--muted)">无对比项</div>`;
+    return;
+  }
+  const hMap = { first_party: "原厂自营", cloud_hosted: "云托管", third_party_direct: "三方直供" };
+  grid.innerHTML = items.map(({ m, res }) => `<div class="cmp-card">
+    <h4><button class="model-link" onclick="openDrawer('${esc(m.id)}')">${esc(m.model)}</button><span class="tier-tag">${esc(m.channel_meta.channel_name)}</span></h4>
+    <div class="cmp-kv"><span>实际推理 / 形态</span><strong>${esc(m.inference_provider)} · ${esc(hMap[m.hosting_mode] || m.hosting_mode)}</strong></div>
+    <div class="cmp-kv"><span>单次 / 千次估算</span><strong class="num">${res.status === "ok" ? esc(fmtMoney(res.total_cost, res.currency) + " / " + fmtPer1k(res.total_cost, res.currency)) : "估算不完整"}</strong></div>
+    <div class="cmp-kv"><span>隐私来源 / 训练</span><strong>${esc(m._field_sources.data_terms === "channel" ? "随渠道" : "看模型方")} · ${esc(TRAIN_ZH[m.data_terms.training_use] || m.data_terms.training_use)}</strong></div>
+    <div class="cmp-kv"><span>SLA 来源 / 承诺</span><strong>${esc(m._field_sources.sla === "channel" ? "随渠道" : "看模型方")} · ${esc(fmtSla(m.sla.availability))}</strong></div>
+    <div class="cmp-kv"><span>思考 / 严格 JSON</span><strong>${esc(m.reasoning.mode === "reasoning_only" ? "仅思考" : (m.reasoning.mode === "hybrid" ? "混合思考" : "非思考"))} · ${esc(STATUS_ZH[m.interfaces.strict_json.status] || m.interfaces.strict_json.status)}</strong></div>
+  </div>`).join("");
+}
+
+function setView(v) {
+  state.view = v;
+  document.getElementById("table-panel").style.display = v === "table" ? "block" : "none";
+  document.getElementById("compare-panel").style.display = v === "compare" ? "block" : "none";
+  document.getElementById("view-table-btn").classList.toggle("active", v === "table");
+  document.getElementById("view-compare-btn").classList.toggle("active", v === "compare");
+  render();
+}
+
+function toggleBreakdown(id) {
+  if (state.expandedIds.has(id)) state.expandedIds.delete(id);
+  else state.expandedIds.add(id);
+  render();
+}
+
+function buildDrawerConfigLine(m, lvlKey) {
+  const levels = m.reasoning.levels || {};
+  const lvl = levels[lvlKey] || {};
+  const isOff = lvlKey === "off" && m.reasoning.mode !== "reasoning_only";
+  const req = {
+    input_tokens: Math.max(0, Number(document.getElementById("inp-tokens").value || 8000)),
+    output_tokens: Math.max(0, Number(document.getElementById("out-tokens").value || 1000)),
+    reasoning_tokens: isOff ? 0 : Math.max(0, Number(document.getElementById("reas-val").value || 2000)),
+    cache_hit_rate: 0,
+    cache_mode: document.getElementById("cache-mode").value,
+    thinking: isOff ? "off" : "on",
+    time_window: document.getElementById("time-window").value,
+    service_tier: document.getElementById("service-tier").value,
+  };
+  const res = estimateSingleCall(m.pricing, req);
+  if (res.status !== "ok") return "# 该模型计价数据不完整，无法导出 configs.jsonl 折算单价";
+  const cfg = {
+    config_id: `C-${m.model.replace(/[^a-zA-Z0-9.-]/g, "-")}-${lvlKey}`,
+    role: "candidate",
+    model: m.effective_call_model,
+    version_snapshot: m.version_snapshot,
+    channel: m.channel_meta.channel_name,
+    channel_id: m.channel_id,
+    base_url: m.effective_base_url,
+    api_key_env: m.channel_meta.api_key_env,
+    region: m.channel_meta.region,
+    library_entry: m.id,
+    inference_provider: m.inference_provider,
+    hosting_mode: m.hosting_mode,
+    reasoning: lvlKey,
+    extra_body: lvl.extra_body ?? null,
+    temperature: lvl.temperature_supported ? lvl.temperature_default : null,
+    max_output_tokens: Math.min(4096, m.specs.max_output_tokens || 4096),
+    pricing_per_1m: { ...res.effective_rates_per_1m, currency: res.currency },
+    pricing_tier_basis: { matched_tiers: res.matched_tiers, input_tokens: req.input_tokens, output_tokens: req.output_tokens, reasoning_tokens: req.reasoning_tokens, thinking: lvlKey },
+    prompt_versions: {},
+    parse_rule: "",
+    retry_rule: "服务端 5xx 重试 1 次，费用计入原题",
+    timeout_ms: 60000,
+    judge: null,
+    created_at: new Date().toISOString().slice(0, 10),
+    frozen: false,
+  };
+  return JSON.stringify(cfg);
+}
+
+function openDrawer(id) {
+  const m = CATALOG_DATA.models.find((x) => x.id === id);
+  if (!m) return;
+  state.drawerModelId = id;
+  state.drawerLevel = m.reasoning.default_level;
+  renderDrawer();
+  document.getElementById("drawer-bg").classList.add("open");
+}
+
+function renderDrawer() {
+  const m = CATALOG_DATA.models.find((x) => x.id === state.drawerModelId);
+  if (!m) return;
+  const f = m.filing;
+  const levels = Object.keys(m.reasoning.levels || {});
+  const cfgLine = buildDrawerConfigLine(m, state.drawerLevel);
+  const directWarn = m.hosting_mode === "third_party_direct"
+    ? `<div style="border-left:3px solid var(--stop);background:var(--stop-soft);padding:8px 12px;margin-bottom:12px;font-size:12.5px;color:var(--stop)">三方直供：实际推理由 ${esc(m.inference_provider)} 提供，已阻断继承渠道隐私与 SLA 承诺</div>`
+    : "";
+
+  document.getElementById("drawer-body").innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px">
+      <div>
+        <h2 style="margin:0;font-size:19px;font-weight:650;letter-spacing:-0.02em">${esc(m.model)}</h2>
+        <div class="meta-line">${esc(m.vendor)} · ${esc(m.channel_meta.channel_name)} (${esc(m.channel_meta.region)}) · 核查 ${esc(m.checked_at)}</div>
+      </div>
+      <button class="txt-btn" onclick="closeDrawer()">关闭</button>
+    </div>
+
+    <div class="drawer-kpis">
+      <div class="dk-cell"><div class="dk-lbl">上下文窗口</div><div class="dk-val">${esc(fmtTokens(m.specs.context_window_tokens))}</div></div>
+      <div class="dk-cell"><div class="dk-lbl">最大回答</div><div class="dk-val">${esc(fmtTokens(m.specs.max_output_tokens))}</div></div>
+      <div class="dk-cell"><div class="dk-lbl" style="display:flex;align-items:center">默认限流<span class="help-icon" tabindex="0" data-tip-title="默认限流指标" data-tip="RPM：每分钟最大请求数；TPM：每分钟最大 Token 吞吐量；并发：同时在途请求上限。">?</span></div><div class="dk-val">${esc(m.quota_default.max_concurrency ? m.quota_default.max_concurrency + " 并发" : (m.quota_default.rpm ? m.quota_default.rpm + " RPM" : "动态"))}</div></div>
+      <div class="dk-cell"><div class="dk-lbl">网信办备案</div><div class="dk-val">${f ? esc(f.status) : "未关联"}</div></div>
+    </div>
+
+    <div class="drawer-sec">
+      <h3>隐私条款与 SLA（服务等级协议）</h3>
+      ${directWarn}
+      <div class="kv-list">
+        <span class="k">隐私来源</span><span><strong>${m._field_sources.data_terms === "channel" ? "随渠道条款" : "单独核对模型方"}</strong></span>
+        <span class="k">用于训练</span><span>${esc(TRAIN_ZH[m.data_terms.training_use] || m.data_terms.training_use)}（${esc(m.data_terms.training_use_detail || "-")}）</span>
+        <span class="k" style="display:flex;align-items:center">零数据保留 (ZDR)<span class="help-icon" tabindex="0" data-tip-title="零数据保留（Zero Data Retention）" data-tip="要求服务端在内存中处理完请求后即刻销毁，不留存任何输入输出日志。">?</span></span><span>${esc(ZDR_ZH[m.data_terms.zero_data_retention] || m.data_terms.zero_data_retention)}</span>
+        <span class="k">SLA 来源</span><span><strong>${m._field_sources.sla === "channel" ? "随渠道条款" : "单独核对模型方"}</strong></span>
+        <span class="k">可用性承诺</span><span>${esc(fmtSla(m.sla.availability))} — ${esc(m.sla.detail)}</span>
+      </div>
+    </div>
+
+    <div class="drawer-sec">
+      <h3>备案号与接口接入</h3>
+      <div class="kv-list">
+        <span class="k">大模型备案</span><span>${f ? esc(f.model_filing_no || "-") : "-"}</span>
+        <span class="k">算法备案</span><span>${f ? esc(f.algorithm_filing_no || "-") : "-"}</span>
+        <span class="k">接口地址 (base_url)</span><span><code>${esc(m.effective_base_url)}</code> (${m._field_sources.base_url === "channel" ? "随渠道" : "模型覆写"})</span>
+        <span class="k">API Key 环境变量</span><span><code>${esc(m.channel_meta.api_key_env)}</code></span>
+        <span class="k" style="display:flex;align-items:center">默认配额<span class="help-icon" tabindex="0" data-tip-title="API 默认配额指标" data-tip="RPM：每分钟最大请求次数；TPM：每分钟最大 Token 吞吐量；并发：同时在途请求上限。">?</span></span><span>RPM ${esc(m.quota_default.rpm ?? "-")} / TPM ${esc(m.quota_default.tpm ?? "-")} / 并发 ${esc(m.quota_default.max_concurrency ?? "-")}</span>
+      </div>
+    </div>
+
+    <div class="drawer-sec">
+      <h3 style="display:flex;align-items:center">生成 API 评测配置行<span class="help-icon" tabindex="0" data-tip-title="标准评测配置行（configs.jsonl）" data-tip="可直接粘贴到下游评测脚本或接入代码中，自动带入接口地址、模型名称、思考档位与当前场景折算单价。">?</span></h3>
+      <div style="display:flex;gap:8px;align-items:center;margin-bottom:8px">
+        <span style="font-size:12px;color:var(--muted)">思考档位</span>
+        <select id="drawer-lvl-sel" class="flt-sel" onchange="state.drawerLevel=this.value;renderDrawer()">
+          ${levels.map((k) => `<option value="${esc(k)}" ${k === state.drawerLevel ? "selected" : ""}>${esc(k)}</option>`).join("")}
+        </select>
+        <button class="primary-btn" id="copy-cfg-btn" onclick="copyDrawerCfg()">复制配置行</button>
+      </div>
+      <pre class="cfg-box" id="drawer-cfg-pre">${esc(cfgLine)}</pre>
+    </div>
+
+    <div class="drawer-sec">
+      <h3>待核验项与官方出处</h3>
+      <div class="meta-line">待人工核验项：${esc(m.unverified.join("、") || "无")}</div>
+      <ul style="padding-left:18px;font-size:12px;line-height:1.7">
+        ${m.sources.map((s) => `<li>[${esc(s.checked_at)}] ${esc(s.field)}: <a href="${esc(s.url)}" target="_blank" rel="noopener" style="color:var(--ink)">${esc(s.url)}</a></li>`).join("")}
+      </ul>
+      ${m.notes ? `<div class="meta-line">备注：${esc(m.notes)}</div>` : ""}
+    </div>
+  `;
+}
+
+function copyDrawerCfg() {
+  const text = document.getElementById("drawer-cfg-pre").textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    const btn = document.getElementById("copy-cfg-btn");
+    btn.textContent = "已复制";
+    setTimeout(() => { btn.textContent = "复制配置行"; }, 1500);
+  });
+}
+
+function closeDrawer() {
+  document.getElementById("drawer-bg").classList.remove("open");
+}
+
+function toggleTheme() {
+  const root = document.documentElement;
+  const next = root.getAttribute("data-theme") === "dark" ? "light" : "dark";
+  root.setAttribute("data-theme", next);
+  document.getElementById("theme-btn").textContent = next === "dark" ? "浅色模式" : "深色模式";
+}
+
+initControls();
+</script>
+</body>
+</html>

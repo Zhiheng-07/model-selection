@@ -1,0 +1,199 @@
+{
+  "schema_version": "2.0",
+  "id": "ernie-5.5-flash-preview@baidu-qianfan",
+  "model": "ernie-5.5-flash-preview",
+  "family": "ernie",
+  "vendor": "百度（文心）",
+  "channel_id": "baidu-qianfan",
+  "hosting_mode": "cloud_hosted",
+  "inference_provider": "百度智能云千帆",
+  "version_snapshot": null,
+  "filing_ref": "baidu-ernie",
+  "release_status": {
+    "status": "preview",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "低价高速",
+    "judged_at": "2026-12-08",
+    "basis": "百度千帆百万上下文分时低价轻量版（高峰 2/8 · 闲时 1/4）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": 1000000,
+    "max_input_tokens": null,
+    "max_output_tokens": 131072,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "hybrid",
+    "default_level": "on",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      },
+      "on": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unverified",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "supported"
+    },
+    "prompt_cache": {
+      "implicit": true,
+      "explicit": false,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unverified",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {
+      "peak": {
+        "tz": "Asia/Shanghai",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "exclude_cn_holidays": false,
+        "ranges": [
+          "08:00-22:00"
+        ]
+      },
+      "offpeak": {
+        "tz": "Asia/Shanghai",
+        "weekdays": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ],
+        "exclude_cn_holidays": false,
+        "ranges": [
+          "22:00-08:00"
+        ]
+      }
+    },
+    "tiers": [
+      {
+        "label": "高峰时段 (08:00-22:00)",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "peak",
+          "service_tier": "standard"
+        },
+        "input": 2.0,
+        "output": 8.0,
+        "reasoning": 8.0,
+        "cache_hit_implicit": 0.2,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      },
+      {
+        "label": "闲时时段 (22:00-08:00)",
+        "when": {
+          "input_tokens": [
+            0,
+            1000001
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "offpeak",
+          "service_tier": "standard"
+        },
+        "input": 1.0,
+        "output": 4.0,
+        "reasoning": 4.0,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": null,
+    "dynamic_rule": null
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2b 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,specs,pricing,sla",
+      "url": "https://cloud.baidu.com/product/wenxinworkshop",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "version_snapshot",
+    "interfaces.strict_json",
+    "interfaces.batch",
+    "quota_default",
+    "reference_latency",
+    "data_terms.zero_data_retention"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2b，待人工复核）",
+  "checked_at": "2026-12-08",
+  "sla": {
+    "availability": "none_guaranteed_by_platform",
+    "detail": "Preview 公测模型不适用百度千帆商业化正式版 99.9% SLA 赔偿条款"
+  }
+}

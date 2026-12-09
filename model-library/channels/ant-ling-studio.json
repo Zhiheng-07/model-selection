@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "ant-ling-studio",
+  "channel_name": "蚂蚁百灵（Ling Studio）",
+  "operator": "蚂蚁集团",
+  "region": "中国大陆",
+  "pool": "extended",
+  "openai_compatible": true,
+  "base_url": "https://api.ant-ling.com/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "LING_API_KEY",
+  "region_restrictions": null,
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持支付宝或手机号登录 Ling Studio 生成 API Key（lsk_ 前缀）",
+    "free_quota_note": "控制台通常提供每日免费体验额度（以实时页面为准）",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "公开接口文档未查到明确的 API 输入不用于训练兜底条款，待核查协议全文",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开文档未见量化 SLA 可用率承诺"
+  },
+  "watch_urls": [
+    {
+      "name": "蚂蚁百灵 Ling Studio 平台",
+      "url": "https://api.ant-ling.com/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)(?:Ling|Ring)-2\\.5.*?(?:\\d+|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,onboarding",
+      "url": "https://www.antgroup.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08"
+}

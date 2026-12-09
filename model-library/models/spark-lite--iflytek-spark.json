@@ -1,0 +1,132 @@
+{
+  "schema_version": "2.0",
+  "id": "spark-lite@iflytek-spark",
+  "model": "spark-lite",
+  "family": "spark",
+  "vendor": "科大讯飞（星火）",
+  "channel_id": "iflytek-spark",
+  "hosting_mode": "first_party",
+  "inference_provider": "科大讯飞",
+  "version_snapshot": null,
+  "filing_ref": "iflytek-spark",
+  "release_status": {
+    "status": "ga",
+    "deprecation_date": null,
+    "successor": null
+  },
+  "tier": {
+    "value": "低价高速",
+    "judged_at": "2026-12-08",
+    "basis": "讯飞永久免费轻量文本档（0 元/百万 Token，20 路并发）"
+  },
+  "specs": {
+    "input_modalities": [
+      "text"
+    ],
+    "output_modalities": [
+      "text"
+    ],
+    "context_window_tokens": null,
+    "max_input_tokens": null,
+    "max_output_tokens": null,
+    "max_reasoning_tokens": null,
+    "max_tokens_includes_reasoning": null
+  },
+  "reasoning": {
+    "mode": "none",
+    "default_level": "off",
+    "levels": {
+      "off": {
+        "extra_body": null,
+        "temperature_default": null,
+        "temperature_supported": null,
+        "budget_param": null
+      }
+    }
+  },
+  "interfaces": {
+    "strict_json": {
+      "status": "unsupported",
+      "mode": null
+    },
+    "tool_calling": {
+      "status": "unverified"
+    },
+    "prompt_cache": {
+      "implicit": null,
+      "explicit": null,
+      "min_tokens": null
+    },
+    "batch": {
+      "status": "unsupported",
+      "max_context_tokens": null
+    }
+  },
+  "pricing": {
+    "currency": "CNY",
+    "unit": "per_1m_tokens",
+    "basis": "list_price_mainland",
+    "tier_basis": "input_tokens",
+    "billing_rule": "whole_request",
+    "time_windows": {},
+    "tiers": [
+      {
+        "label": "永久免费档 [0, ∞)",
+        "when": {
+          "input_tokens": [
+            0,
+            null
+          ],
+          "output_tokens": [
+            0,
+            null
+          ],
+          "thinking": "any",
+          "time_window": "all",
+          "service_tier": "standard"
+        },
+        "input": 0.0,
+        "output": 0.0,
+        "reasoning": 0.0,
+        "cache_hit_implicit": null,
+        "cache_hit_explicit": null,
+        "cache_write_explicit": null,
+        "cache_storage_per_hour": null
+      }
+    ]
+  },
+  "quota_default": {
+    "rpm": null,
+    "tpm": null,
+    "max_concurrency": 20,
+    "dynamic_rule": "默认 20 路并发上限"
+  },
+  "reference_latency": {
+    "output_tps": null,
+    "ttft_ms": null
+  },
+  "team_experience": [],
+  "changelog": [
+    {
+      "date": "2026-12-08",
+      "type": "init",
+      "summary": "Phase 2b 官方公开资料核查入库"
+    }
+  ],
+  "sources": [
+    {
+      "field": "model,pricing,quota_default",
+      "url": "https://www.xfyun.cn/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "unverified": [
+    "specs.context_window_tokens",
+    "specs.max_output_tokens",
+    "interfaces.tool_calling",
+    "reference_latency",
+    "sla.availability"
+  ],
+  "checked_by": "官方公开资料核查（Phase 2b，待人工复核）",
+  "checked_at": "2026-12-08"
+}

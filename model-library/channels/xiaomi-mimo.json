@@ -1,0 +1,49 @@
+{
+  "schema_version": "2.0",
+  "channel_id": "xiaomi-mimo",
+  "channel_name": "小米 MiMo 开放平台",
+  "operator": "北京小米移动软件",
+  "region": "中国大陆（官方未单列机房地域）",
+  "pool": "core",
+  "openai_compatible": true,
+  "base_url": "https://api.xiaomimimo.com/v1",
+  "workspace_base_url_template": null,
+  "api_key_env": "XIAOMI_MIMO_API_KEY",
+  "region_restrictions": "国内账号按人民币结算，海外节点按美元结算",
+  "models_api_supported": true,
+  "onboarding": {
+    "auth_requirement": "支持小米账号及实名认证",
+    "free_quota_note": "提供个人/团队 Token Plan 订阅制及 00:00-08:00 闲时额度优惠",
+    "special_enablement": null
+  },
+  "default_data_terms": {
+    "training_use": "unverified",
+    "training_use_detail": "《小米 MiMo 开放平台隐私政策》未见明确不用于模型训练条款，待人工逐条复核",
+    "log_retention": "unverified",
+    "zero_data_retention": "unverified"
+  },
+  "default_sla": {
+    "availability": null,
+    "detail": "公开服务协议未见量化 SLA 可用率承诺"
+  },
+  "watch_urls": [
+    {
+      "name": "小米 MiMo 开放平台定价与文档",
+      "url": "https://platform.xiaomimimo.com/",
+      "render_mode": "dynamic",
+      "extract": {
+        "type": "regex",
+        "pattern": "(?s)mimo-v2\\.6.*?(?:\\d+\\.\\d+|¥|元)"
+      }
+    }
+  ],
+  "sources": [
+    {
+      "field": "base_url,onboarding,default_data_terms,default_sla",
+      "url": "https://platform.xiaomimimo.com/",
+      "checked_at": "2026-12-08"
+    }
+  ],
+  "checked_at": "2026-12-08",
+  "notes": "同时兼容 OpenAI 与 Anthropic API 协议。"
+}
